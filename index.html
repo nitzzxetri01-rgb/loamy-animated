@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VASANA — Surf Clothing</title>
-<meta name="description" content="VASANA Surf Clothing — interactive hanging rail, Asian character lookbook mockups, and 3D floating product mockup animations.">
+<meta name="description" content="VASANA Surf Clothing — interactive hanging rail, transparent Asian character lookbook, and editorial swaying T-shirt & hoodie offers. Sikkim, Northeast India.">
 <link rel="icon" type="image/png" href="assets/vasana-favicon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -17,11 +17,11 @@
   <div class="nav-links cap" aria-label="Sections">
     <a href="#rail" data-nav="rail" class="active">The Rail</a>
     <a href="#looks" data-nav="looks">The Looks</a>
-    <a href="#mockups" data-nav="mockups">Mockups</a>
+    <a href="#offers" data-nav="offers">Offers</a>
   </div>
 
   <div class="nr">
-    <button id="speedBtn" class="speed-pill cap" type="button" aria-pressed="false" title="Toggle slow-motion choreography across the entire site">
+    <button id="speedBtn" class="speed-pill cap" type="button" aria-pressed="false" title="Toggle slow-motion sway across the entire site">
       <span class="dot" aria-hidden="true"></span>
       <span id="speedLbl">1×</span>
     </button>
@@ -37,7 +37,7 @@
   <div id="menu" role="menu">
     <a href="#rail" role="menuitem">The Rail</a>
     <a href="#looks" role="menuitem">The Looks</a>
-    <a href="#mockups" role="menuitem">Mockups</a>
+    <a href="#offers" role="menuitem">Offers</a>
   </div>
 
   <div id="scrollProgress" aria-hidden="true"></div>
@@ -47,11 +47,13 @@
   <!-- SECTION 1: INTERACTIVE HANGING RAIL ("HANG IT") -->
   <section id="rail" aria-label="The Rail">
     <div id="filterBar" class="cap home" role="tablist" aria-label="Filter garments">
-      <button type="button" role="tab" data-cat="All" aria-selected="true" class="on">All <span>10</span></button>
-      <button type="button" role="tab" data-cat="Tops" aria-selected="false">Tops</button>
-      <button type="button" role="tab" data-cat="Hoodies" aria-selected="false">Hoodies</button>
-      <button type="button" role="tab" data-cat="Jackets" aria-selected="false">Jackets</button>
+      <button type="button" role="tab" data-cat="All" aria-selected="true" class="on">All <span>24</span></button>
       <button type="button" role="tab" data-cat="Sets" aria-selected="false">Sets</button>
+      <button type="button" role="tab" data-cat="Jackets" aria-selected="false">Jackets</button>
+      <button type="button" role="tab" data-cat="Hoodies" aria-selected="false">Hoodies</button>
+      <button type="button" role="tab" data-cat="Tops" aria-selected="false">Tops</button>
+      <button type="button" role="tab" data-cat="Tees" aria-selected="false">Tees</button>
+      <button type="button" role="tab" data-cat="Bottoms" aria-selected="false">Bottoms</button>
     </div>
 
     <div id="bar" aria-hidden="true">
@@ -61,9 +63,9 @@
     <div id="rackBig"></div>
 
     <h1 class="home">The Rail</h1>
-    <p class="season cap home">Drop 01, 2027<span><br>VASANA Studio Edition</span></p>
+    <p class="season cap home">Drop 01, 2027<span><br>VASANA Studio &middot; Sikkim, India</span></p>
     <div class="rail-right-meta home">
-      <p class="note cap">Pick a piece to lift it clear.<br>Inspect panels &amp; piping up close.<br>Pull the rail to browse all ten.</p>
+      <p class="note cap">Pick a piece to lift it clear.<br>Move across to trigger sway momentum.<br>Pull the rail to browse all twenty-four.</p>
       <button id="gustBtn" class="mini-action cap" type="button" title="Send a breeze along the hanging rail">
         <span aria-hidden="true">≈</span> Send Breeze
       </button>
@@ -79,7 +81,7 @@
         <p class="cap" id="pCat"></p>
         <div class="piece-nav" aria-label="Switch garment">
           <button id="pPrev" type="button" aria-label="Previous piece">&larr;</button>
-          <span class="cap" id="pIdx">01 / 10</span>
+          <span class="cap" id="pIdx">01 / 24</span>
           <button id="pNext" type="button" aria-label="Next piece">&rarr;</button>
         </div>
       </div>
@@ -92,11 +94,11 @@
       <div class="sizes" id="pSizes"></div>
       <div class="acts">
         <button class="btn" id="pAdd" type="button">ADD TO TOTE</button>
-        <button class="btn line" id="pTurn" type="button">DETAIL ZOOM</button>
+        <button class="btn accent" id="pBuyNow" type="button">BUY NOW</button>
       </div>
       <div class="piece-sublinks cap">
-        <button type="button" id="pSeeLook">See on character &rarr;</button>
-        <a id="pPinLink" href="#" target="_blank" rel="noopener noreferrer">Source video pin &nearr;</a>
+        <button type="button" id="pTurn">DETAIL ZOOM</button>
+        <button type="button" id="pSeeLook">See on model &rarr;</button>
       </div>
       <p class="cap" id="pHint">Press F for detail zoom. &larr;/&rarr; to step.<br>A adds to tote. Esc hangs it back.</p>
     </div>
@@ -105,7 +107,7 @@
     <div class="fly" id="flyRail"></div>
   </section>
 
-  <!-- SECTION 2: CHARACTER MOCKUP ANIMATIONS ("THE LOOKS") -->
+  <!-- SECTION 2: TRANSPARENT CHARACTER LOOKS ("THE LOOKS") -->
   <section id="looks" aria-label="The Looks">
     <div id="stage"></div>
 
@@ -113,7 +115,7 @@
       <button id="lkPrev" class="lk-arrow" type="button" aria-label="Previous look">&larr;</button>
       <div class="lk-center">
         <div class="lk-meta cap">
-          <span id="lkCount">01 / 10</span>
+          <span id="lkCount">01 / 11</span>
           <button id="lkPlay" type="button" aria-pressed="true" aria-label="Pause autoplay">PAUSE</button>
         </div>
         <div class="lk-progress-track" aria-hidden="true"><i id="lkProgress"></i></div>
@@ -129,71 +131,58 @@
       <div id="rack"><div id="rackbar"></div></div>
       <div class="panel-actions">
         <button class="btn" id="all" type="button"><span>ADD TO TOTE</span><span id="sum"></span></button>
-        <a class="btn line lk-pin" id="lkPin" href="#" target="_blank" rel="noopener noreferrer">SOURCE PIN &nearr;</a>
+        <button class="btn accent lk-buy" id="lkBuyNow" type="button">BUY NOW</button>
       </div>
     </div>
 
     <div class="fly" id="flyLooks"></div>
   </section>
 
-  <!-- SECTION 3: 3D PRODUCT MOCKUP ANIMATION SHOWCASE -->
-  <section id="mockups" aria-label="Product Mockups">
-    <div class="mk-inner">
-      <header class="mk-head reveal">
-        <p class="cap mk-eyebrow">Studio Showcase &middot; 10 Animated Mockups</p>
-        <div class="mk-head-row">
-          <h2>Product Mockups</h2>
-          <p class="copy mk-lead">Explore all ten pieces in our turntable animation stage. Switch between zero-gravity float, damped sway, and pulse modes—or drag straight across the garment to tilt it in 3D perspective.</p>
+  <!-- SECTION 3: HORIZONTAL OFFERS SIDE-SCROLLER ("DROP OFFERS") -->
+  <section id="offers" aria-label="Product Offers">
+    <div class="of-inner">
+      <header class="of-head reveal">
+        <div class="of-head-left">
+          <p class="cap of-eyebrow">Drop 01 Specials &middot; T-Shirts, Crews &amp; Hoodies</p>
+          <h2>Offers</h2>
+        </div>
+        <div class="of-head-right">
+          <p class="copy of-lead">Limited-run bundles &amp; flat INR markdowns across our graphic tees, raglan crews, and heavyweight hoodies. Move your cursor over any poster for damped sway momentum.</p>
+          <div class="of-nav">
+            <button id="ofPrev" class="lk-arrow" type="button" aria-label="Scroll offers left">&larr;</button>
+            <button id="ofNext" class="lk-arrow" type="button" aria-label="Scroll offers right">&rarr;</button>
+          </div>
         </div>
       </header>
 
-      <div class="mk-showcase reveal">
-        <div class="mk-stage-wrap" id="mkStageWrap">
-          <div class="mk-mode-bar cap" role="tablist" aria-label="Mockup animation mode">
-            <button type="button" role="tab" data-mode="float" aria-selected="true" class="on">Float</button>
-            <button type="button" role="tab" data-mode="sway" aria-selected="false">Sway</button>
-            <button type="button" role="tab" data-mode="pulse" aria-selected="false">Pulse</button>
-            <button type="button" role="tab" data-mode="pause" aria-selected="false">Still</button>
-          </div>
-          <div class="mk-stage" id="mkStage">
-            <div class="mk-turntable" aria-hidden="true"></div>
-            <div class="mk-actor" id="mkActor">
-              <div class="mk-sheen" aria-hidden="true"></div>
-            </div>
-            <p class="cap mk-drag-hint">Drag to tilt 3D</p>
-          </div>
-        </div>
-
-        <div class="mk-info">
-          <p class="cap mk-meta" id="mkCat">TOPS &middot; 01 / 10</p>
-          <h3 id="mkName">Pine Piping Crew</h3>
-          <p class="copy mk-desc" id="mkDesc"></p>
-          <p class="price" id="mkPrice">€145</p>
-          <p class="cap mk-comp" id="mkComp"></p>
-          <div class="mk-btns">
-            <button type="button" class="btn" id="mkAddBtn">ADD TO TOTE</button>
-            <button type="button" class="btn line" id="mkLookBtn">VIEW ON MODEL</button>
-            <button type="button" class="btn line" id="mkRailBtn">LIFT ON RAIL</button>
-            <a class="btn line" id="mkPinBtn" href="#" target="_blank" rel="noopener noreferrer">SOURCE PIN &nearr;</a>
-          </div>
-        </div>
+      <div class="of-scroller" id="ofScroller" tabindex="0" aria-label="Scrollable product offers bar">
+        <div class="of-track" id="ofTrack"></div>
       </div>
 
-      <div class="mk-grid reveal" id="mkGrid" aria-label="All 10 product mockups"></div>
+      <div class="of-bar-row cap">
+        <span>Drag or scroll sideways &rarr;</span>
+        <div class="of-progress-track" aria-hidden="true"><i id="ofProgress"></i></div>
+        <span id="ofCount">07 OFFERS</span>
+      </div>
     </div>
   </section>
 </main>
 
 <footer id="siteFooter">
   <div class="foot-top">
-    <div>
+    <div class="foot-brand">
       <p class="cap">VASANA Surf Clothing &middot; Drop 01</p>
-      <p class="copy foot-note">Interactive garment rail, character lookbook mockups, and 3D floating studio animations built with local RGBA WebP assets and pure Vanilla JS physics.</p>
+      <p class="copy foot-note">Interactive garment rail, transparent character lookbook, and swaying drop offers crafted with local RGBA WebP assets and damped pendulum physics.</p>
+      <div class="foot-contact cap">
+        <a href="mailto:contact@vasana.com">contact@vasana.com</a>
+        <span class="foot-sep" aria-hidden="true">&middot;</span>
+        <address>Sikkim, India &mdash; Northeast India</address>
+      </div>
     </div>
     <div class="foot-links cap">
       <a href="#rail">The Rail</a>
       <a href="#looks">The Looks</a>
-      <a href="#mockups">Mockups</a>
+      <a href="#offers">Offers</a>
       <button id="toTop" type="button">Back to top &uarr;</button>
     </div>
   </div>
@@ -213,13 +202,13 @@
   <div id="drawerList"></div>
   <div id="drawerEmpty" class="drawer-empty" hidden>
     <p class="cap">Empty tote</p>
-    <p class="copy">Lift any piece from The Rail or add a styled look to watch it pack in.</p>
+    <p class="copy">Lift any piece from The Rail, add a styled look, or grab a bundle offer to pack it in.</p>
     <a href="#rail" class="btn" id="drawerBrowse">BROWSE THE RAIL</a>
   </div>
   <div id="drawerFoot" class="drawer-foot">
     <div class="sum-row cap"><span>Items</span><b id="dItems">0</b></div>
-    <div class="sum-row cap" id="dSaveRow" hidden><span>Set Saving (7%)</span><b id="dSave">−€0</b></div>
-    <div class="sum-row total"><span>Total</span><b id="dTotal">€0</b></div>
+    <div class="sum-row cap" id="dSaveRow" hidden><span>Total Savings</span><b id="dSave">−₹0</b></div>
+    <div class="sum-row total"><span>Total</span><b id="dTotal">₹0</b></div>
     <button id="checkoutBtn" class="btn" type="button">PACK &amp; DISPATCH</button>
     <p id="checkoutMsg" class="cap checkout-msg" role="status" hidden></p>
   </div>

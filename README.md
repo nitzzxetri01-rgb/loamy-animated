@@ -1,11 +1,13 @@
-# LOAMY — Kinetic Garden Workwear
+# VASANA — Surf Clothing
 
-Interactive animated garden workwear storefront & motion study featuring:
+Interactive animated fashion lookbook and storefront for **VASANA Surf Clothing** (Sikkim, India — Northeast India).
 
-- **The Shed (Hanging Rail):** Real-time damped pendulum physics (`ω′ = −k·θ − c·ω + push`), category filters (`All 13`, `Coats`, `Shirts`, `Trousers`, `Knitwear`, `Utility`), wind breeze ripples, and custom **Track Jacket** with smooth `DETAIL ZOOM`.
-- **The Looks Carousel:** Dual-view model carousel with depth-of-field motion blur, front/back flip, autoplay progress bar, and staggered mini-rack drops.
-- **Interactive Tote Bag Drawer:** Live bitmap thumbnails, quantity steppers, automatic 7% multi-piece kit saving, and animated tote-drop packing (`evenodd` canvas hole mask + folded bundle swap).
-- **Motion Lab:** Draggable pendulum swatch with live phase oscilloscope (`k` and `c` sliders), interactive 6-curve cubic-bezier bench, and 2.5D exploded Tote-Drop layer scrubber.
-- **Global Slow-Motion Toggle:** `1×` / `0.35×` synchronized ticker scaling across every animation and spring.
+## Features
+- **The Rail (`#rail`)**: 24 transparent garment cutouts mounted on wooden coat & trouser clip hangers across 5 local WebP sprite sheets, filterable by category (`Sets`, `Jackets`, `Hoodies`, `Tops`, `Tees`, `Bottoms`). Includes continuous ambient breeze sway, drag inertia, mouse-move cursor momentum, `Send Breeze`, detail zoom, `ADD TO TOTE` flying canvas tote drop, and direct `BUY NOW`.
+- **The Looks (`#looks`)**: 11 full-body transparent RGBA Asian character cutouts floating directly on the `#ece8e6` warm-plaster stage (studio backgrounds and pedestals removed via AI matting) with subtle ground contact shadows, gentle sway, cursor parallax tilt, carousel autoplay, and direct `BUY NOW`.
+- **Offers (`#offers`)**: Horizontal side-scroller of editorial T-shirt, crew, hoodie, and jacket poster offers styled with dramatic radial studio gradients, hanger-free transparent cutouts swaying with mouse-velocity cursor momentum, INR (`₹`) bundle markdowns, and `BUY NOW`.
+- **Tote Bag Drawer & INR Checkout**: Full `₹` Indian Rupee math supporting both individual garments and discounted offer bundles, multi-item savings, quantity controls, and animated demo dispatch.
+- **Footer Contact**: `contact@vasana.com` · `Sikkim, India — Northeast India`.
 
-All fonts (`fonts/archivo.woff2`) and RGBA WebP sprite sheets (`assets/*.webp`) are bundled locally with zero external CDN dependencies.
+## Local Assets
+All fonts (`fonts/archivo.woff2`) and imagery (`assets/*.webp`, `assets/looks/*.webp`, `assets/offers/*.webp`, logos) are bundled locally for GitHub Pages deployment.

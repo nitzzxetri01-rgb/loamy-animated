@@ -7,24 +7,53 @@
   const B = D.body;
   const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+  const fmtINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
   /* ---------- Local Sprite Sheets ---------- */
   const SH = {
     ha: ['assets/vasana_hang_a.webp', 2800, 720],
     hb: ['assets/vasana_hang_b.webp', 2800, 720],
+    hc: ['assets/vasana_hang_c.webp', 2800, 720],
+    hd: ['assets/vasana_hang_d.webp', 2800, 720],
+    he: ['assets/vasana_hang_e.webp', 2240, 720],
     bu: ['assets/vasana_bundles.webp', 1800, 440],
+    bv: ['assets/vasana_bundles_v2.webp', 1800, 660],
     to: ['assets/to.webp', 2048, 1360],
   };
 
-  /* ---------- 10 VASANA Collection Garments & Pinterest Source Links ---------- */
+  /* ---------- Helper for hanger-trim clip box in 460px normalized coords ---------- */
+  const clipFrac = (src, topFrac = 0.14) => {
+    const [, x0, y0, x1, y1] = src;
+    const h4 = ((y1 - y0) / (x1 - x0)) * 460;
+    const ty = Math.round(h4 * topFrac);
+    const by = Math.round(h4);
+    return [[0, ty], [460, ty], [460, by], [0, by]];
+  };
+
+  /* ---------- 24 VASANA Collection Garments (INR Pricing) ---------- */
+  // Note: indices 0..10 carry full transparent RGBA character looks in #looks.
   const G = [
+    {
+      n: 'Liquid Drip Tracksuit', cat: 'Sets', grp: 'Sets', featured: true,
+      f: ['hc', 106, 104, 453, 565], b: ['hc', 106, 104, 453, 565], h: 274,
+      c: clipFrac(['hc', 106, 104, 453, 565], 0.16),
+      bu: ['bv', 65, 16, 295, 220],
+      hanger: 'coat', p: 4299, who: 'HIM',
+      look: 'assets/looks/look00.webp',
+      lookAlt: 'Smiling Himalayan Asian male model with man bun in white and charcoal Liquid Drip Tracksuit',
+      m: 'Heavy brushed cotton fleece, charcoal liquid drip<br>applique wave panels, twin zip pockets, matching pants',
+      s: 'Featured drop set. Sculpted liquid-drip zip hoodie & wide sweatpants.',
+      t: 'Our signature Drop 01 centerpiece pairing crisp optic-white<br>fleece with sculpted charcoal drip appliques across torso and cuffs.',
+      k: '500gsm brushed loopback fleece', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
     {
       n: 'Pine Piping Crew', cat: 'Tops', grp: 'Tops',
       f: ['ha', 12, 28, 548, 691], b: ['ha', 12, 28, 548, 691], h: 256,
       c: [[0, 102], [460, 102], [460, 569], [0, 569]],
-      hanger: 'coat', frontOnly: true, p: 145, who: 'HIM',
+      bu: ['bu', 32, 6, 327, 214],
+      hanger: 'coat', p: 2199, who: 'HIM',
       look: 'assets/looks/look01.webp',
-      lookAlt: 'Asian male model in Pine Piping Crew with dark charcoal trousers on studio turntable pedestal',
-      pin: 'https://pin.it/6cITtX0A4',
+      lookAlt: 'Smiling Asian male model with man bun wearing Pine Piping Crew with dark charcoal trousers',
       m: 'Forest green layered jersey, curved white panels,<br>contrast raglan piping, double cuffs',
       s: 'Layered pine crewneck. Curved white panels & raglan piping.',
       t: 'A structured double-sleeve crew cut in deep<br>pine fleece with crisp architectural white piping.',
@@ -34,10 +63,10 @@
       n: 'Glacier Wave Hoodie', cat: 'Hoodies', grp: 'Hoodies',
       f: ['ha', 572, 37, 1108, 682], b: ['ha', 572, 37, 1108, 682], h: 266,
       c: [[0, 64], [460, 64], [460, 554], [0, 554]],
-      hanger: 'coat', frontOnly: true, p: 175, who: 'HER',
+      bu: ['bu', 388, 6, 691, 214],
+      hanger: 'coat', p: 2949, who: 'HER',
       look: 'assets/looks/look02.webp',
       lookAlt: 'Smiling Asian female model in Glacier Wave Hoodie layered over charcoal tee with stone joggers',
-      pin: 'https://pin.it/1RAjW9wRN',
       m: 'Sky-blue & cream heavyweight fleece, sculptural<br>cutout vents, wavy contrast hem & cuffs',
       s: 'Oversized wave-panel hoodie with sculptural cutout vents.',
       t: 'Boxy drop-shoulder fleece built with organic<br>cream wave appliques and raw-bound cutout openings.',
@@ -47,10 +76,10 @@
       n: 'Sigil Box Hoodie', cat: 'Hoodies', grp: 'Hoodies',
       f: ['ha', 1133, 12, 1667, 708], b: ['ha', 1133, 12, 1667, 708], h: 270,
       c: [[0, 64], [460, 64], [460, 600], [0, 600]],
-      hanger: 'coat', frontOnly: true, p: 185, who: 'HIM',
+      bu: ['bu', 760, 6, 1039, 214],
+      hanger: 'coat', p: 2699, who: 'HIM',
       look: 'assets/looks/look03.webp',
-      lookAlt: 'Asian male model in Sigil Box Hoodie with faded black wide-leg sweatpants on turntable pedestal',
-      pin: 'https://pin.it/4YooWLQBH',
+      lookAlt: 'Smiling Asian male model with man bun wearing Sigil Box Hoodie with faded black sweatpants',
       m: 'Washed charcoal boxy fleece, curved chest yoke,<br>embossed sleeve studs, silver sigil print',
       s: 'Washed charcoal hoodie. Curved yoke & embossed sleeve studs.',
       t: 'Garment-dyed heavyweight fleece cut short and<br>wide with raised sleeve dots and central cross-sigil.',
@@ -60,10 +89,10 @@
       n: 'Crimson Web Polo', cat: 'Tops', grp: 'Tops',
       f: ['ha', 1692, 19, 2228, 701], b: ['ha', 1692, 19, 2228, 701], h: 262,
       c: [[0, 74], [460, 74], [460, 587], [0, 587]],
-      hanger: 'coat', frontOnly: true, p: 155, who: 'HER',
+      bu: ['bu', 1117, 6, 1402, 214],
+      hanger: 'coat', p: 1999, who: 'HER',
       look: 'assets/looks/look04.webp',
-      lookAlt: 'Asian female model in Crimson Web Polo with dark navy trousers on studio turntable pedestal',
-      pin: 'https://pin.it/5fIAsgJ8i',
+      lookAlt: 'Asian female model in Crimson Web Polo with dark navy trousers',
       m: 'Burgundy knit rugby polo, white knit collar,<br>silver star & spider web graphic, navy cuffs',
       s: 'Burgundy knit polo. White collar & graphic web panels.',
       t: 'A cropped rugby silhouette balancing deep oxblood<br>knit with contrast metallic bursts and navy gussets.',
@@ -73,10 +102,10 @@
       n: 'Oxblood Wave Bomber', cat: 'Jackets', grp: 'Jackets',
       f: ['ha', 2263, 12, 2777, 708], b: ['ha', 2263, 12, 2777, 708], h: 274,
       c: [[0, 108], [460, 108], [460, 623], [0, 623]],
-      hanger: 'coat', frontOnly: true, p: 240, who: 'HIM',
+      bu: ['bu', 1485, 6, 1754, 214],
+      hanger: 'coat', p: 3899, who: 'HIM',
       look: 'assets/looks/look05.webp',
-      lookAlt: 'Asian male model in Oxblood Wave Bomber with cream wide-leg trousers on turntable pedestal',
-      pin: 'https://pin.it/1WFzf89iX',
+      lookAlt: 'Asian male model in Oxblood Wave Bomber with cream wide-leg trousers',
       m: 'Deep oxblood bonded twill, sculpted cream sleeve<br>panels, white seam piping, full metal zip',
       s: 'Oxblood zip bomber. Sculpted cream sleeves & crisp piping.',
       t: 'Structured zip bomber pairing matte maroon<br>outerwear with sweeping ivory side-to-sleeve panels.',
@@ -86,10 +115,10 @@
       n: 'Slate Funnel Track', cat: 'Jackets', grp: 'Jackets',
       f: ['hb', 12, 25, 548, 694], b: ['hb', 12, 25, 548, 694], h: 268,
       c: [[0, 99], [460, 99], [460, 614], [0, 614]],
-      hanger: 'coat', frontOnly: true, p: 210, who: 'HER',
+      bu: ['bu', 34, 226, 326, 434],
+      hanger: 'coat', p: 3299, who: 'HER',
       look: 'assets/looks/look06.webp',
-      lookAlt: 'Asian female model in Slate Funnel Track jacket and matching track pants on studio turntable',
-      pin: 'https://pin.it/55uXSO95B',
+      lookAlt: 'Asian female model in Slate Funnel Track jacket and matching track pants',
       m: 'Slate grey high-funnel neck, ice-grey chest<br>band, curved piping seams, welt pockets',
       s: 'High-neck slate track jacket with pale ice-grey panelling.',
       t: 'Architectural funnel-collar track shell with<br>continuous sleeve piping and cropped rib waist.',
@@ -99,10 +128,10 @@
       n: 'Racing Leather Blouson', cat: 'Jackets', grp: 'Jackets',
       f: ['hb', 589, 12, 1090, 708], b: ['hb', 589, 12, 1090, 708], h: 274,
       c: [[0, 94], [460, 94], [460, 642], [0, 642]],
-      hanger: 'coat', frontOnly: true, p: 295, who: 'HIM',
+      bu: ['bu', 408, 226, 671, 434],
+      hanger: 'coat', p: 4999, who: 'HIM',
       look: 'assets/looks/look07.webp',
-      lookAlt: 'Asian male model in dark green Racing Leather Blouson with yellow ribbed trim and black trousers',
-      pin: 'https://pin.it/2mpuGzbBM',
+      lookAlt: 'Asian male model in dark green Racing Leather Blouson with yellow ribbed trim',
       m: 'Dark pine matte faux-leather, point collar,<br>yellow striped rib trim, brushed zip closure',
       s: 'Dark green faux-leather blouson with yellow varsity rib.',
       t: 'Minimalist boxy blouson cut from supple matte<br>racing-green leatherette with contrast knit trim.',
@@ -112,10 +141,10 @@
       n: 'Carbon Piped Tracksuit', cat: 'Sets', grp: 'Sets',
       f: ['hb', 1132, 47, 1668, 673], b: ['hb', 1132, 47, 1668, 673], h: 264,
       c: [[0, 58], [460, 58], [460, 542], [0, 542]],
-      hanger: 'coat', frontOnly: true, p: 265, who: 'HIM',
+      bu: ['bu', 744, 226, 1056, 434],
+      hanger: 'coat', p: 4499, who: 'HIM',
       look: 'assets/looks/look08.webp',
-      lookAlt: 'Asian male model wearing full Carbon Piped Tracksuit jacket and matching wide-leg pants',
-      pin: 'https://pin.it/3SlDUMIFe',
+      lookAlt: 'Asian male model wearing full Carbon Piped Tracksuit jacket and wide-leg pants',
       m: 'Charcoal ripstop shell, reflective ice-white<br>contour piping, matching wide-leg track set',
       s: 'Full charcoal contour-piped funnel jacket & track set.',
       t: 'Matching two-piece studio shell framed in sharp<br>reflective contour piping from collar to hem.',
@@ -125,10 +154,10 @@
       n: 'Sand Cropped Zip Set', cat: 'Sets', grp: 'Sets',
       f: ['hb', 1756, 12, 2164, 708], b: ['hb', 1756, 12, 2164, 708], h: 270,
       c: [[0, 82], [460, 82], [460, 791], [0, 791]],
-      hanger: 'coat', frontOnly: true, p: 230, who: 'HER',
+      bu: ['bu', 1161, 226, 1359, 434],
+      hanger: 'coat', p: 3999, who: 'HER',
       look: 'assets/looks/look09.webp',
-      lookAlt: 'Smiling Asian female model in Sand Cropped Zip Set with charcoal hood and wide-leg sweatpants',
-      pin: 'https://pin.it/7vhluNt9N',
+      lookAlt: 'Smiling Asian female model in Sand Cropped Zip Set with charcoal hood and sweatpants',
       m: 'Sand cropped zip bomber, contrast charcoal<br>hood liner, curved pocket trim, wide sweatpants',
       s: 'Sand cropped hooded jacket paired with charcoal lounge set.',
       t: 'Layered cropped outerwear contrasting warm<br>sand fleece with a deep charcoal hood and trim.',
@@ -138,23 +167,269 @@
       n: 'Cloud Blue Tracksuit', cat: 'Sets', grp: 'Sets',
       f: ['hb', 2252, 79, 2788, 640], b: ['hb', 2252, 79, 2788, 640], h: 256,
       c: [[0, 80], [460, 80], [460, 485], [0, 485]],
-      hanger: 'coat', frontOnly: true, p: 260, who: 'HER',
+      bu: ['bu', 1450, 228, 1790, 432],
+      hanger: 'coat', p: 4299, who: 'HER',
       look: 'assets/looks/look10.webp',
-      lookAlt: 'Asian female model wearing Cream and Sky-Blue paneled Cloud Blue Tracksuit on turntable pedestal',
-      pin: 'https://pin.it/At8kRpCTV',
+      lookAlt: 'Asian female model wearing Cream and Sky-Blue paneled Cloud Blue Tracksuit',
       m: 'Off-white cream & pastel sky-blue panels,<br>high zip collar, matching side-paneled pants',
       s: 'Cream & sky-blue paneled funnel jacket & wide track set.',
       t: 'Full two-piece studio tracksuit cut with clean<br>pastel blue geometric seams and deep welt pockets.',
       k: 'Heavy double-knit jersey', z: ['XS', 'S', 'M', 'L', 'XL'],
     },
+    /* --- 13 New Transparent Product Additions (p01–p13) --- */
+    {
+      n: 'Contour Wave Tracksuit', cat: 'Sets', grp: 'Sets',
+      f: ['hc', 643, 103, 1036, 552], b: ['hc', 643, 103, 1036, 552], h: 266,
+      c: clipFrac(['hc', 643, 103, 1036, 552], 0.16),
+      bu: ['bv', 403, 16, 676, 220],
+      hanger: 'coat', p: 4199,
+      m: 'Heather grey & charcoal curved dart seams,<br>drop-shoulder zip hoodie, boxy rib hem',
+      s: 'Sculpted grey swirl zip hoodie & matching tracksuit set.',
+      t: 'Voluminous double-layer fleece patterned with sweeping<br>charcoal contour arches across body and sleeves.',
+      k: '480gsm heavy heather fleece', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Dusk Panel Tracksuit', cat: 'Sets', grp: 'Sets',
+      f: ['hc', 1248, 115, 1552, 533], b: ['hc', 1248, 115, 1552, 533], h: 264,
+      c: clipFrac(['hc', 1248, 115, 1552, 533], 0.16),
+      bu: ['bv', 786, 16, 1013, 220],
+      hanger: 'coat', p: 4299,
+      m: 'Matte espresso black & dusty plum side panels,<br>structured hood collar, full metal zip',
+      s: 'Charcoal & muted plum paneled zip hoodie & pants.',
+      t: 'Minimalist contour-cut tracksuit balancing matte charcoal<br>body panels with muted plum side gussets and hood.',
+      k: '460gsm compact cotton fleece', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Arctic Stride Tracksuit', cat: 'Sets', grp: 'Sets',
+      f: ['hc', 1844, 112, 2079, 542], b: ['hc', 1844, 112, 2079, 542], h: 264,
+      c: clipFrac(['hc', 1844, 112, 2079, 542], 0.17),
+      bu: ['bv', 1185, 16, 1343, 220],
+      hanger: 'coat', p: 4399,
+      m: 'Glacier ice-blue & deep carbon sharp slashes,<br>structured scuba hood, ribbed storm cuffs',
+      s: 'Ice-blue & charcoal angular colorblock zip set.',
+      t: 'Dynamic colorblocked outerwear engineered with razor<br>diagonal panels in ice blue and carbon fleece.',
+      k: '450gsm bonded scuba jersey', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Cloud Drip Tracksuit', cat: 'Sets', grp: 'Sets',
+      f: ['hc', 2365, 106, 2674, 502], b: ['hc', 2365, 106, 2674, 502], h: 254,
+      c: clipFrac(['hc', 2365, 106, 2674, 502], 0.16),
+      bu: ['bv', 1504, 39, 1736, 220],
+      hanger: 'coat', p: 4199,
+      m: 'Pearl white & fog-grey raw drip appliques,<br>bound cutout vents, boxy crewneck silhouette',
+      s: 'Pearl & mist-grey drip applique crewneck set.',
+      t: 'Soft tonal crewneck & matching jogger set accented with<br>raised white liquid-wave overlays and subtle eyelets.',
+      k: '470gsm brushed cotton terry', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Tactical Harness Shell', cat: 'Jackets', grp: 'Jackets',
+      f: ['hd', 26, 115, 534, 564], b: ['hd', 26, 115, 534, 564], h: 268,
+      c: clipFrac(['hd', 26, 115, 534, 564], 0.14),
+      bu: ['bv', 45, 244, 318, 440],
+      hanger: 'coat', p: 4499,
+      m: 'Sand technical ripstop, matte black shoulder yoke,<br>utility chest bellows, signal-orange sleeve strap',
+      s: 'Technical cropped shell with chest cargo pockets & strap.',
+      t: 'Modular storm-hood shell combining sand weatherproof<br>twill, sculpted shoulder armor panels, and orange cuff tab.',
+      k: '3L weatherproof nylon twill', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Moto-01 Utility Jacket', cat: 'Jackets', grp: 'Jackets',
+      f: ['hd', 673, 65, 1006, 697], b: ['hd', 673, 65, 1006, 697], h: 274,
+      c: clipFrac(['hd', 673, 65, 1006, 697], 0.14),
+      bu: ['bv', 464, 236, 615, 440],
+      hanger: 'coat', p: 4699,
+      m: 'Silver-white technical shell, charcoal reinforcements,<br>acid-orange watertight zip, articulated sleeves',
+      s: 'Cropped cyber-moto jacket with orange zip & B graphic.',
+      t: 'Engineered short-cut moto shell tailored with mesh elbow<br>gussets, reflective grey paneling, and high storm hood.',
+      k: 'Ripstop shell & perforated mesh', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Moto-01 Utility Trousers', cat: 'Bottoms', grp: 'Bottoms',
+      f: ['hd', 1265, 28, 1535, 698], b: ['hd', 1265, 28, 1535, 698], h: 278,
+      c: clipFrac(['hd', 1265, 28, 1535, 698], 0.17),
+      bu: ['bv', 841, 236, 958, 440],
+      hanger: 'pant', p: 2699,
+      m: 'Stone olive twill, black articulated knee armor,<br>utility cargo zips, ankle stirrup hardware',
+      s: 'Matching articulated technical cargo trousers.',
+      t: 'Sculpted multi-panel moto trousers hung on our wooden<br>clip hanger, built with knee pleats and contrast seams.',
+      k: 'Heavy stretch cotton-nylon', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Forest Cult Raglan Crew', cat: 'Tops', grp: 'Tops',
+      f: ['hd', 1703, 24, 2217, 673], b: ['hd', 1703, 24, 2217, 673], h: 266,
+      c: clipFrac(['hd', 1703, 24, 2217, 673], 0.15),
+      bu: ['bv', 1137, 236, 1382, 440],
+      hanger: 'coat', p: 1949,
+      m: 'Pine forest & heather grey arched panels,<br>tonal chest applique wordmark, cropped raglan cut',
+      s: 'Forest & grey curved raglan crew with tonal chest mark.',
+      t: 'Heavyweight cropped sweatshirt paneled in deep pine and<br>ash jersey with embroidered triple-star chest detail.',
+      k: '410gsm brushed cotton terry', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Mauve Cult Raglan Crew', cat: 'Tops', grp: 'Tops',
+      f: ['hd', 2263, 24, 2777, 675], b: ['hd', 2263, 24, 2777, 675], h: 266,
+      c: clipFrac(['hd', 2263, 24, 2777, 675], 0.15),
+      bu: ['bv', 1498, 236, 1742, 440],
+      hanger: 'coat', p: 1949,
+      m: 'Dusty mauve & ash grey sculpted seams,<br>tonal chest applique wordmark, flared bell cuffs',
+      s: 'Dusty mauve & grey curved raglan crew sweatshirt.',
+      t: 'Companion colorway to our Forest raglan built in soft<br>muted rose fleece with clean arched athletic paneling.',
+      k: '410gsm brushed cotton terry', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Vector Flame Long Sleeve', cat: 'Tees', grp: 'Tees',
+      f: ['he', 22, 24, 537, 676], b: ['he', 22, 24, 537, 676], h: 262,
+      c: clipFrac(['he', 22, 24, 537, 676], 0.15),
+      bu: ['bv', 58, 456, 301, 660],
+      hanger: 'coat', p: 1599,
+      m: 'Optic white & silver-grey mesh jersey,<br>sharp black flame gussets, athletic mock-raglan fit',
+      s: 'White & black flame-paneled athletic long-sleeve tee.',
+      t: 'Breathable moto-inspired long-sleeve jersey sliced with<br>high-contrast flame darts and star chest embroidery.',
+      k: '260gsm heavyweight jersey', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Private Racing Jersey', cat: 'Tees', grp: 'Tees',
+      f: ['he', 582, 56, 1098, 558], b: ['he', 582, 56, 1098, 558], h: 256,
+      c: clipFrac(['he', 582, 56, 1098, 558], 0.16),
+      bu: ['bv', 380, 468, 700, 660],
+      hanger: 'coat', p: 1749,
+      m: 'Washed obsidian mesh knit, tribal matte appliques,<br>metallic racing wordmark, wide cropped sleeves',
+      s: 'Charcoal tribal racing jersey long-sleeve tee.',
+      t: 'Boxy motocross-cut long sleeve combining tonal washed<br>black tribal overlays with clean V-neck rib construction.',
+      k: '290gsm breathable poly-cotton', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Cream Racing Bomber', cat: 'Jackets', grp: 'Jackets',
+      f: ['he', 1144, 39, 1656, 608], b: ['he', 1144, 39, 1656, 608], h: 268,
+      c: clipFrac(['he', 1144, 39, 1656, 608], 0.14),
+      bu: ['bv', 755, 456, 1044, 660],
+      hanger: 'coat', p: 3999,
+      m: 'Bone-cream & jet-black paneled faux-leather,<br>point collar, bold sleeve emblems, full zip',
+      s: 'Bone-cream & black motorsport zip jacket.',
+      t: 'High-contrast trackside bomber built in matte ivory<br>and onyx panels with contoured piping down both sleeves.',
+      k: 'Matte synthetic shell, satin lining', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
+    {
+      n: 'Crimson Valley Half-Zip', cat: 'Jackets', grp: 'Jackets',
+      f: ['he', 1704, 59, 2216, 546], b: ['he', 1704, 59, 2216, 546], h: 258,
+      c: clipFrac(['he', 1704, 59, 2216, 546], 0.16),
+      bu: ['bv', 1100, 474, 1420, 660],
+      hanger: 'coat', p: 3599,
+      m: 'Madder crimson nylon shell, crisp white seam piping,<br>bungee cinch hem, stand collar half-zip',
+      s: 'Crimson red piped half-zip windbreaker jacket.',
+      t: 'Vibrant crimson coastal windbreaker sculpted with white<br>contour seams, arched sleeve graphics, and toggle hem.',
+      k: 'Crinkle nylon wind shell', z: ['XS', 'S', 'M', 'L', 'XL'],
+    },
   ];
 
-  const BU = [
-    [32, 6, 327, 214], [388, 6, 691, 214], [760, 6, 1039, 214], [1117, 6, 1402, 214], [1485, 6, 1754, 214],
-    [34, 226, 326, 434], [408, 226, 671, 434], [744, 226, 1056, 434], [1161, 226, 1359, 434], [1450, 228, 1790, 432],
+  const LOOKS = G.map((g, i) => (g.look ? i : -1)).filter(i => i >= 0); // 11 pure VASANA character looks
+
+  /* ---------- Editorial Offers Side-Scroller Data (INR Bundles & Markdowns) ---------- */
+  const OFFERS = [
+    {
+      id: 'off-crimson',
+      tag: 'OFFER 01 · JACKET DROP',
+      badge: '25% OFF',
+      theme: 'theme-crimson',
+      title: 'Crimson Valley Half-Zip',
+      sub: 'Coastal wind shell with crisp contour piping. Flat ₹900 markdown.',
+      imgs: ['assets/offers/off_crimson.webp'],
+      tilt: -9,
+      itemIds: [23],
+      mrp: 3599,
+      price: 2699,
+      micro: 'VASANA STUDIO · SIKKIM INDIA · DROP 01',
+    },
+    {
+      id: 'off-private',
+      tag: 'OFFER 02 · TEE EDITION',
+      badge: '20% OFF',
+      theme: 'theme-obsidian',
+      title: 'Private Racing Jersey',
+      sub: 'Washed obsidian long-sleeve racing tee. Limited Northeast drop.',
+      imgs: ['assets/offers/off_private.webp'],
+      tilt: 8,
+      itemIds: [21],
+      mrp: 1749,
+      price: 1399,
+      micro: 'HEAVYWEIGHT KNIT · LIMITED UNITS',
+    },
+    {
+      id: 'off-raglan-duo',
+      tag: 'OFFER 03 · 2-PACK BUNDLE',
+      badge: 'SAVE ₹899',
+      theme: 'theme-pine',
+      title: 'Cult Raglan Crew Duo',
+      sub: 'Pair Forest & Mauve raglan crews together and save 23%.',
+      imgs: ['assets/offers/off_cult_green.webp', 'assets/offers/off_cult_mauve.webp'],
+      duo: true,
+      tilt: -4,
+      itemIds: [18, 19],
+      mrp: 3898,
+      price: 2999,
+      micro: 'BUNDLE OFFER · 2 × 410GSM SWEATSHIRTS',
+    },
+    {
+      id: 'off-vector',
+      tag: 'OFFER 04 · LONG SLEEVE TEE',
+      badge: '₹400 OFF',
+      theme: 'theme-steel',
+      title: 'Vector Flame Long Sleeve',
+      sub: 'High-contrast optic white & black flame tee at intro pricing.',
+      imgs: ['assets/offers/off_vector.webp'],
+      tilt: -7,
+      itemIds: [20],
+      mrp: 1599,
+      price: 1199,
+      micro: 'INTRO PRICING · SHIPS PAN-INDIA',
+    },
+    {
+      id: 'off-glacier',
+      tag: 'OFFER 05 · HOODIE SPECIAL',
+      badge: '22% OFF',
+      theme: 'theme-slate',
+      title: 'Glacier Wave Hoodie',
+      sub: '480gsm sky-blue wave fleece with sculptural cutout vents.',
+      imgs: ['assets/offers/off_glacier.webp'],
+      tilt: 6,
+      itemIds: [2],
+      mrp: 2949,
+      price: 2299,
+      micro: 'BESTSELLER HOODIE · DROP 01',
+    },
+    {
+      id: 'off-drip',
+      tag: 'OFFER 06 · FEATURED SET',
+      badge: '₹1,000 OFF',
+      theme: 'theme-mauve',
+      title: 'Liquid Drip Tracksuit',
+      sub: 'Full signature hoodie & jogger set featured on Look 01.',
+      imgs: ['assets/offers/off_drip.webp'],
+      tilt: -8,
+      itemIds: [0],
+      mrp: 5299,
+      price: 4299,
+      micro: 'FEATURED DROP · TWO-PIECE SET',
+    },
+    {
+      id: 'off-crew-hoodie',
+      tag: 'OFFER 07 · STUDIO COMBO',
+      badge: '28% OFF',
+      theme: 'theme-oxblood',
+      title: 'Pine Crew + Sigil Hoodie',
+      sub: 'Two heavyweight icons bundled at one sharp studio price.',
+      imgs: ['assets/offers/off_pine.webp', 'assets/offers/off_sigil.webp'],
+      duo: true,
+      tilt: 5,
+      itemIds: [1, 3],
+      mrp: 4898,
+      price: 3499,
+      micro: 'VASANA ARCHIVE COMBO · FREE TOTE PACK',
+    },
   ];
 
-  const HANG = ['to', 1092, 128, 1976, 660];
+  const HANG_COAT = ['to', 1092, 128, 1973, 659];
+  const HANG_PANT = ['to', 1125, 820, 1942, 1239];
   const TB = [72, 16, 976, 1324];
   const RIM = 0.392;
   const HOLE = (() => {
@@ -190,8 +465,9 @@
   const eDrop = bez(0.34, 0.08, 0.22, 1);
 
   let timeScale = 1;
-  const springK = 68;
-  const dampC = 7.2;
+  let swayClock = 0;
+  const springK = 62;
+  const dampC = 6.2;
 
   const TW = new Set();
   const PH = new Set();
@@ -203,6 +479,7 @@
     const rawDt = Math.min(0.034, (now - last) / 1000 || 0.016);
     last = now;
     const dt = rawDt * timeScale;
+    swayClock += dt;
 
     for (const w of [...TW]) {
       w.t += dt;
@@ -215,7 +492,7 @@
     }
     let live = false;
     for (const p of PH) live = p(dt, rawDt) || live;
-    if (TW.size || live) wake();
+    if (TW.size || live || !RM) wake();
   }
 
   function wake() {
@@ -258,7 +535,7 @@
     c.clearRect(0, 0, e.width, e.height);
     const p = (e.pad || 0) * DPR;
     if (p) {
-      c.shadowColor = 'rgba(40,28,24,.24)';
+      c.shadowColor = 'rgba(40,28,24,.22)';
       c.shadowBlur = 11 * U * DPR;
       c.shadowOffsetX = 3 * U * DPR;
       c.shadowOffsetY = 7 * U * DPR;
@@ -391,8 +668,9 @@
 
   function warm() {
     const T = 352 * U;
+    const sheetKeys = ['ha', 'hb', 'hc', 'hd', 'he'];
     const first = Promise.all(
-      ['ha', 'hb'].map(k =>
+      sheetKeys.map(k =>
         cut(
           k,
           G.map((g, i) => [g, Math.max(g.h * (C ? U * 0.78 : U), HB(i).h, 420)])
@@ -403,12 +681,12 @@
     );
     first.then(() =>
       Promise.all([
-        cut('to', [[['to', ...TB], T], [HANG, T * 0.6]]),
-        cut('bu', BU.map(b => [['bu', ...b], T * 0.55])),
+        cut('to', [[['to', ...TB], T], [HANG_COAT, T * 0.6], [HANG_PANT, T * 0.6]]),
+        cut('bu', G.filter(g => g.bu[0] === 'bu').map(g => [g.bu, T * 0.55])),
+        cut('bv', G.filter(g => g.bu[0] === 'bv').map(g => [g.bu, T * 0.55])),
       ]).then(() => {
         B.classList.add('warm');
         refreshDrawerThumbs();
-        buildMockupSection();
       })
     );
     return first;
@@ -428,7 +706,7 @@
     const sp = Math.round(20 * U);
     const f = sprite(g.f, h, sp);
     const s = D.createElement('div');
-    const hg = sprite(HANG, h * 0.3);
+    const hg = sprite(g.hanger === 'pant' ? HANG_PANT : HANG_COAT, h * (g.hanger === 'pant' ? 0.22 : 0.3));
     e.className = 'slot';
     e.type = 'button';
     e.setAttribute('aria-label', g.n);
@@ -439,7 +717,7 @@
     e.append(hg, s);
     e.style.width = f.w + 'px';
     e.style.height = h + 'px';
-    Object.assign(e, {i, w: f.w, h, fr: f, gs: s, a: 0, v: 0, x: 0, y: 0, zs: 1, zy: 0, zoomed: false});
+    Object.assign(e, {i, w: f.w, h, fr: f, gs: s, a: 0, v: 0, x: 0, y: 0, zs: 1, zy: 0, zoomed: false, phase: i * 0.72});
     return e;
   }
 
@@ -448,29 +726,39 @@
     if (t !== e._t) e.style.transform = e._t = t;
   };
 
-  function swing(e, push, dt) {
-    e.v += (-springK * e.a - dampC * e.v + push) * dt;
-    e.a = clamp(e.a + e.v * dt, -14, 14);
-    return Math.abs(e.a) > 0.02 || Math.abs(e.v) > 0.1;
+  function swing(e, push, dt, swayTarget = 0) {
+    e.v += (-springK * (e.a - swayTarget) - dampC * e.v + push) * dt;
+    e.a = clamp(e.a + e.v * dt, -16, 16);
+    return Math.abs(e.a - swayTarget) > 0.02 || Math.abs(e.v) > 0.08;
   }
 
-  /* ---------- Interactive Tote Bag State & Drawer ---------- */
+  /* ---------- Interactive Tote Bag State & Drawer (INR) ---------- */
   const nEl = $('#n');
   const pick = G.map(() => 2); // default size M
 
   const cart = [
-    {id: 0, size: 'M', qty: 1},
-    {id: 4, size: 'L', qty: 1},
+    {type: 'garment', id: 0, size: 'M', qty: 1},
+    {type: 'garment', id: 23, size: 'L', qty: 1},
   ];
   const totalCount = () => cart.reduce((acc, it) => acc + it.qty, 0);
 
   function addToCart(garmentIdx, sizeIdx) {
     const size = G[garmentIdx].z[sizeIdx != null ? sizeIdx : pick[garmentIdx]] ?? 'M';
-    const existing = cart.find(x => x.id === garmentIdx && x.size === size);
+    const existing = cart.find(x => x.type === 'garment' && x.id === garmentIdx && x.size === size);
     if (existing) existing.qty += 1;
-    else cart.push({id: garmentIdx, size, qty: 1});
+    else cart.push({type: 'garment', id: garmentIdx, size, qty: 1});
     syncCartUI();
     announce(`Added ${G[garmentIdx].n}, size ${size} to tote.`);
+  }
+
+  function addOfferToCart(offerId) {
+    const off = OFFERS.find(o => o.id === offerId);
+    if (!off) return;
+    const existing = cart.find(x => x.type === 'offer' && x.offerId === offerId);
+    if (existing) existing.qty += 1;
+    else cart.push({type: 'offer', offerId, size: 'M', qty: 1});
+    syncCartUI();
+    announce(`Added offer ${off.title} (${fmtINR(off.price)}) to tote.`);
   }
 
   function syncCartUI() {
@@ -491,34 +779,68 @@
     foot.style.display = 'flex';
     list.innerHTML = '';
 
-    let subtotal = 0;
-    cart.forEach((item, idx) => {
-      const g = G[item.id];
-      subtotal += g.p * item.qty;
+    let regularSub = 0;
+    let regularCnt = 0;
+    let offerSub = 0;
+    let offerSavings = 0;
 
+    cart.forEach((item, idx) => {
       const row = D.createElement('div');
       row.className = 'd-item';
       const thumb = D.createElement('div');
       thumb.className = 'd-thumb';
-      thumb.append(sprite(g.f, 70));
-
       const info = D.createElement('div');
       info.className = 'd-info';
-      info.innerHTML = `
-        <div class="d-top">
-          <h3>${g.n}</h3>
-          <span class="d-price">€${g.p * item.qty}</span>
-        </div>
-        <p class="cap d-meta">${g.cat} &middot; Size ${item.size}</p>
-        <div class="d-actions">
-          <div class="qty-ctrl" aria-label="Quantity for ${g.n}">
-            <button type="button" data-act="dec" aria-label="Decrease quantity">−</button>
-            <span>${item.qty}</span>
-            <button type="button" data-act="inc" aria-label="Increase quantity">+</button>
+
+      if (item.type === 'offer') {
+        const off = OFFERS.find(o => o.id === item.offerId);
+        if (!off) return;
+        offerSub += off.price * item.qty;
+        offerSavings += (off.mrp - off.price) * item.qty;
+
+        const img = D.createElement('img');
+        img.src = off.imgs[0];
+        img.alt = off.title;
+        thumb.append(img);
+
+        info.innerHTML = `
+          <div class="d-top">
+            <h3>${off.title}</h3>
+            <span class="d-price">${fmtINR(off.price * item.qty)}<span class="d-mrp">${fmtINR(off.mrp * item.qty)}</span></span>
           </div>
-          <button type="button" class="cap d-rm" data-act="rm">Remove</button>
-        </div>
-      `;
+          <p class="cap d-meta">${off.badge} &middot; Size ${item.size}</p>
+          <div class="d-actions">
+            <div class="qty-ctrl" aria-label="Quantity for ${off.title}">
+              <button type="button" data-act="dec" aria-label="Decrease quantity">−</button>
+              <span>${item.qty}</span>
+              <button type="button" data-act="inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="cap d-rm" data-act="rm">Remove</button>
+          </div>
+        `;
+      } else {
+        const g = G[item.id];
+        regularSub += g.p * item.qty;
+        regularCnt += item.qty;
+        thumb.append(sprite(g.f, 70));
+
+        info.innerHTML = `
+          <div class="d-top">
+            <h3>${g.n}</h3>
+            <span class="d-price">${fmtINR(g.p * item.qty)}</span>
+          </div>
+          <p class="cap d-meta">${g.cat} &middot; Size ${item.size}</p>
+          <div class="d-actions">
+            <div class="qty-ctrl" aria-label="Quantity for ${g.n}">
+              <button type="button" data-act="dec" aria-label="Decrease quantity">−</button>
+              <span>${item.qty}</span>
+              <button type="button" data-act="inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="cap d-rm" data-act="rm">Remove</button>
+          </div>
+        `;
+      }
+
       row.append(thumb, info);
       list.append(row);
 
@@ -538,12 +860,13 @@
       };
     });
 
-    const hasSaving = cnt >= 2;
-    const finalTotal = hasSaving ? Math.round((subtotal * 0.93) / 5) * 5 : subtotal;
+    const multiSaving = regularCnt >= 2 ? Math.round(regularSub * 0.07) : 0;
+    const totalSaving = offerSavings + multiSaving;
+    const finalTotal = regularSub - multiSaving + offerSub;
     $('#dItems').textContent = cnt;
-    $('#dSaveRow').hidden = !hasSaving;
-    $('#dSave').textContent = `−€${subtotal - finalTotal}`;
-    $('#dTotal').textContent = `€${finalTotal}`;
+    $('#dSaveRow').hidden = totalSaving <= 0;
+    $('#dSave').textContent = `−${fmtINR(totalSaving)}`;
+    $('#dTotal').textContent = fmtINR(finalTotal);
   }
 
   function refreshDrawerThumbs() {
@@ -577,7 +900,7 @@
       const cnt = totalCount();
       btn.classList.remove('on');
       btn.textContent = 'DISPATCHED ✓';
-      msg.textContent = `${cnt} piece${cnt === 1 ? '' : 's'} packed in VASANA tote · demo complete.`;
+      msg.textContent = `${cnt} item${cnt === 1 ? '' : 's'} packed · ships from Sikkim, India · demo checkout complete.`;
       msg.hidden = false;
       nEl.animate([{transform: 'scale(1.38)'}, {transform: 'none'}], {duration: 380, easing: 'ease-out'});
       setTimeout(() => { btn.textContent = 'PACK & DISPATCH'; }, 1900);
@@ -682,7 +1005,7 @@
           };
           at(y0, 1, 1);
 
-          const buSrc = ['bu', ...BU[it.i]];
+          const buSrc = g.bu;
           const b = sprite(buSrc, (t.w * 0.74 * (buSrc[4] - buSrc[2])) / (buSrc[3] - buSrc[1]));
           b.className = 'sp bun';
           b.style.cssText += `;left:${(t.w - b.w) / 2}px;top:${t.h * 0.535 - b.h}px;opacity:0;transform-origin:50% 100%`;
@@ -815,39 +1138,40 @@
       grow();
     }
 
-    // Looks stage (large crisp full-body character cards on pedestals)
+    // Transparent floating full-body character looks stage
     const sw = C ? W : W - (520 + 45 + 40) * U;
     const sh = C ? 470 * U : H;
     stage.style.width = sw + 'px';
     stage.style.height = sh + 'px';
-    const cardH = C ? 410 * U : Math.min(680 * U, H - 185 * U);
-    const cardW = cardH * 0.75;
+    const cardH = C ? 420 * U : Math.min(690 * U, H - 180 * U);
+    const cardW = cardH * 0.70;
     geo = C
-      ? {fx: W / 2, dx: Math.min(W * 0.62, cardW * 0.92), fl: sh - 18 * U, h: cardH, w: cardW, s: 0.72, tx: W / 2 + Math.min(W * 0.26, 140 * U), th: 192 * U}
-      : {fx: sw * 0.5, dx: Math.min(sw * 0.54, cardW * 0.96), fl: H - 96 * U, h: cardH, w: cardW, s: 0.66, tx: sw * 0.785, th: 294 * U};
+      ? {fx: W / 2, dx: Math.min(W * 0.62, cardW * 1.05), fl: sh - 32 * U, h: cardH, w: cardW, s: 0.70, tx: W / 2 + Math.min(W * 0.26, 140 * U), th: 192 * U}
+      : {fx: sw * 0.5, dx: Math.min(sw * 0.52, cardW * 0.94), fl: H - 102 * U, h: cardH, w: cardW, s: 0.66, tx: sw * 0.785, th: 294 * U};
 
     firstCut = warm();
     M.forEach(e => e.remove());
-    M = G.map((g, i) => {
+    M = LOOKS.map((gIdx, pos) => {
+      const g = G[gIdx];
       const e = D.createElement('button');
       e.type = 'button';
       e.className = 'model';
       e.setAttribute('aria-label', g.lookAlt);
       e.style.width = geo.w + 'px';
       e.style.height = geo.h + 'px';
+      const tagLabel = g.featured ? `FEATURED · ${g.who}` : `LOOK ${String(pos + 1).padStart(2, '0')} · ${g.who}`;
       e.innerHTML = `
-        <div class="look-card">
-          <img src="${g.look}" alt="${g.lookAlt}" loading="${i < 3 ? 'eager' : 'lazy'}">
-          <div class="look-sheen" aria-hidden="true"></div>
-          <span class="cap look-tag">LOOK ${String(i + 1).padStart(2, '0')} &middot; ${g.who}</span>
+        <div class="look-cutout">
+          <img src="${g.look}" alt="${g.lookAlt}" loading="${pos < 3 ? 'eager' : 'lazy'}">
+          <span class="cap look-tag${g.featured ? ' featured' : ''}">${tagLabel}</span>
         </div>
       `;
       stage.append(e);
-      return Object.assign(e, {i, bw: geo.w});
+      return Object.assign(e, {i: pos, gIdx, bw: geo.w});
     });
 
     drawLooks();
-    fillRack(cur(), 0);
+    fillRack(curLookG(), 0);
     buildLookDots();
     updateLookMeta();
   }
@@ -860,7 +1184,7 @@
     const gap =
       vis.length <= 4
         ? Math.max(24 * U, (W - 2 * m - spanW) / (vis.length + 1))
-        : C ? 14 * U : Math.max(12 * U, (W - m - 48 * U - spanW) / Math.max(1, refCount));
+        : C ? 16 * U : Math.max(16 * U, (W - m - 48 * U - spanW) / Math.max(1, refCount));
 
     let x = vis.length <= 4 ? (W - (spanW + gap * (vis.length - 1))) / 2 : m;
     if (x < m) x = m;
@@ -923,7 +1247,7 @@
       return;
     }
     track.style.opacity = '1';
-    const frac = clamp(W / (W - rmin), 0.16, 1);
+    const frac = clamp(W / (W - rmin), 0.14, 1);
     const pct = clamp(-rx / -rmin, 0, 1);
     const twPx = track.clientWidth || 1;
     const thumbW = frac * twPx;
@@ -931,7 +1255,7 @@
     railThumb.style.transform = `translateX(${pct * (twPx - thumbW)}px)`;
   }
 
-  const HB = i =>
+  const HB = () =>
     C
       ? {h: 300 * U, x: W / 2, y: 112 * U}
       : {h: 590 * U, x: W * 0.292, y: 116 * U};
@@ -981,14 +1305,14 @@
     let idx = 0;
     slots.forEach((e, i) => {
       if (!isVisibleInFilter(i)) return;
-      const delay = idx * 0.06;
+      const delay = idx * 0.05;
       idx++;
-      tw(0.01, () => {}, {d: delay, e: () => { e.v += 58 + Math.random() * 24; wake(); }});
+      tw(0.01, () => {}, {d: delay, e: () => { e.v += 64 + Math.random() * 26; wake(); }});
     });
   }
   $('#gustBtn').onclick = sendRailGust;
 
-  /* ---------- Rail Physics ---------- */
+  /* ---------- Rail Physics (Ambient Sway + Drag & Cursor Momentum) ---------- */
   let vx = 0, drag = null;
 
   PH.add(dt => {
@@ -1006,13 +1330,19 @@
     if (Math.abs(rxT - rx) < 0.05) rx = rxT;
     const v = dt > 0 ? (rx - o) / dt / U : 0;
     if (v) live = true;
-    if (!RM) for (const e of slots) live = swing(e, clamp(v * 0.62, -520, 520), dt) || live;
+
+    for (const e of slots) {
+      const targetSway = RM ? 0 : Math.sin(swayClock * 1.1 + e.phase) * 1.3;
+      live = swing(e, clamp(v * 0.65, -520, 520), dt, targetSway) || live;
+    }
     if (hero && !hero.mov) {
-      live = swing(hero, 0, dt) || live;
+      const heroSway = RM ? 0 : Math.sin(swayClock * 0.95) * 1.25;
+      live = swing(hero, 0, dt, heroSway) || live;
       hero.style.transform = `translate(${hero.x}px,${hero.y + (hero.zy || 0)}px) rotate(${hero.a}deg) scale(${hero.zs || 1})`;
     }
     for (const e of rackS) {
-      if (!e.mov && swing(e, 0, dt)) { live = true; put(e); }
+      const rackSway = RM ? 0 : Math.sin(swayClock * 1.25 + e.phase) * 1.45;
+      if (!e.mov && swing(e, 0, dt, rackSway)) { live = true; put(e); }
     }
     drawRail();
     return live || (drag && drag.on) || Math.abs(vx) > 4;
@@ -1035,15 +1365,15 @@
 
   function fill(i) {
     const g = G[i];
-    $('#pCat').textContent = g.cat;
+    $('#pCat').textContent = g.featured ? `${g.cat} · Featured` : g.cat;
     $('#pIdx').textContent = `${String(i + 1).padStart(2, '0')} / ${G.length}`;
     $('#pName').textContent = g.n;
     $('#pMat').innerHTML = g.m;
-    $('#pPrice').textContent = '€' + g.p;
+    $('#pPrice').textContent = fmtINR(g.p);
     $('#pCopy').innerHTML = g.t;
     $('#pComp').textContent = g.k;
     $('#pTurn').textContent = 'DETAIL ZOOM';
-    $('#pPinLink').href = g.pin;
+    $('#pSeeLook').hidden = !g.look;
     sizes($('#pSizes'), i);
   }
 
@@ -1090,7 +1420,7 @@
     }, {d: 0.1});
     tw(0.72, k => pose(eMove(k)), {
       d: 0.28,
-      e: () => { hero.mov = 0; hero.v = 14; busy = false; wake(); checkDeferredResize(); },
+      e: () => { hero.mov = 0; hero.v = 16; busy = false; wake(); checkDeferredResize(); },
     });
   }
 
@@ -1184,12 +1514,18 @@
   };
 
   $('#pAdd').onclick = triggerPieceAdd;
+  $('#pBuyNow').onclick = () => {
+    if (open === null) return;
+    addToCart(open, pick[open]);
+    setDrawer(true);
+  };
   $('#pTurn').onclick = turnPiece;
   $('#pPrev').onclick = () => switchHero(-1);
   $('#pNext').onclick = () => switchHero(1);
   $('#pSeeLook').onclick = () => {
     if (open === null) return;
-    jumpToLook(open);
+    const pos = LOOKS.indexOf(open);
+    if (pos >= 0) jumpToLook(pos);
   };
   back.onclick = hangBack;
 
@@ -1266,10 +1602,11 @@
     }
   }, {passive: false});
 
-  /* ---------- Section 2: The Looks (10 Asian Character Mockup Animations) ---------- */
-  const N = G.length;
+  /* ---------- Section 2: The Looks (11 Transparent Asian Character Looks) ---------- */
+  const N = LOOKS.length;
   const mod = i => ((i % N) + N) % N;
-  const cur = () => mod(Math.round(P));
+  const curPos = () => mod(Math.round(P));
+  const curLookG = () => LOOKS[curPos()];
   let mv = null, queued = 0, shown = -1;
   let autoPlayOn = !RM, autoElapsed = 0, autoDelay = 4200;
   let seenLooks = false, overPanel = false, sd = null, skipL = false;
@@ -1282,9 +1619,9 @@
       b.type = 'button';
       b.role = 'tab';
       b.textContent = String(i + 1).padStart(2, '0');
-      b.setAttribute('aria-label', `Show look ${i + 1}: ${G[i].n}`);
+      b.setAttribute('aria-label', `Show look ${i + 1}: ${G[LOOKS[i]].n}`);
       b.onclick = () => {
-        const diff = mod(i - cur());
+        const diff = mod(i - curPos());
         if (diff === 0) return;
         touch();
         step(diff > N / 2 ? diff - N : diff);
@@ -1294,9 +1631,8 @@
   }
 
   function updateLookMeta() {
-    const idx = cur();
+    const idx = curPos();
     $('#lkCount').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
-    $('#lkPin').href = G[idx].pin;
     $$('#lkDots button').forEach((b, j) => {
       b.classList.toggle('on', j === idx);
       b.setAttribute('aria-selected', String(j === idx));
@@ -1304,10 +1640,10 @@
     M.forEach((m, j) => m.classList.toggle('active', j === idx));
   }
 
-  function jumpToLook(idx) {
+  function jumpToLook(pos) {
     $('#looks').scrollIntoView({behavior: RM ? 'auto' : 'smooth'});
     setTimeout(() => {
-      const diff = mod(idx - cur());
+      const diff = mod(pos - curPos());
       if (diff !== 0) step(diff > N / 2 ? diff - N : diff);
     }, 260);
   }
@@ -1349,7 +1685,7 @@
     if (mv) { queued = n; return; }
     const f = P, t = Math.round(P) + n;
     autoElapsed = 0;
-    fillRack(mod(t), Math.sign(n));
+    fillRack(LOOKS[mod(t)], Math.sign(n));
     mv = tw(0.8, k => {
       P = lerp(f, t, eMove(k) * 0.6 + eIO(k) * 0.4);
       drawLooks();
@@ -1360,38 +1696,40 @@
     });
   }
 
-  function fillRack(i, dir) {
-    if (dir && shown === i) return;
-    shown = i;
-    const g = G[i];
+  function fillRack(gIdx, dir) {
+    if (dir && shown === gIdx) return;
+    shown = gIdx;
+    const g = G[gIdx];
+    const pos = LOOKS.indexOf(gIdx);
     const old = rackS;
     const rh = rack.clientHeight || 260 * U;
     const top = 14 * U;
 
     const text = () => {
-      $('#lcap').innerHTML = `Character Mockup ${String(i + 1).padStart(2, '0')} &middot; seen on ${g.who}<br>${g.cat} &middot; Turntable Studio Look`;
+      const label = g.featured ? `Featured Drop &middot; seen on ${g.who}` : `Character Look ${String(pos + 1).padStart(2, '0')} &middot; seen on ${g.who}`;
+      $('#lcap').innerHTML = `${label}<br>${g.cat} &middot; Transparent Studio Cutout`;
       $('#lcap').classList.add('in');
       cols.style.gridTemplateColumns = '1fr';
       cols.textContent = '';
       const c = D.createElement('div');
       c.className = 'col';
-      c.innerHTML = `<h3>${g.n}</h3><p class="copy">${g.s}</p><p class="price">€${g.p}</p><div class="sizes"></div>`;
-      sizes(c.children[3], i);
+      c.innerHTML = `<h3>${g.n}</h3><p class="copy">${g.s}</p><p class="price">${fmtINR(g.p)}</p><div class="sizes"></div>`;
+      sizes(c.children[3], gIdx);
       cols.append(c);
       const h = c.firstChild;
       const e = rackS[0];
       c.onpointerenter = () => h.classList.add('hot');
       c.onpointerleave = () => h.classList.remove('hot');
       if (e) e.head = h;
-      $('#sum').textContent = `€${g.p}`;
+      $('#sum').textContent = fmtINR(g.p);
     };
 
-    const e = slot(i, Math.min(g.h * (C ? 0.85 : 1.05) * U, rh - top - 16 * U));
+    const e = slot(gIdx, Math.min(g.h * (C ? 0.85 : 1.05) * U, rh - top - 16 * U));
     const pw = C ? W - 36 * U : 520 * U;
     e.x = pw / 2 - e.w / 2;
     e.y = top - 3 * U;
     e.mov = 1;
-    e.onclick = () => { touch(); addL.add([{i, src: e}], [button($('#all'), 'ADD TO TOTE')]); };
+    e.onclick = () => { touch(); addL.add([{i: gIdx, src: e}], [button($('#all'), 'ADD TO TOTE')]); };
     e.onpointerenter = ev => { e.head && e.head.classList.add('hot'); e.v += clamp(ev.movementX || 4, -14, 14) * 3; wake(); };
     e.onpointerleave = () => e.head && e.head.classList.remove('hot');
     rack.append(e);
@@ -1434,6 +1772,11 @@
     touch();
     if (rackS[0]) addL.add([{i: rackS[0].i, src: rackS[0]}], [button($('#all'), 'ADD TO TOTE')]);
   };
+  $('#lkBuyNow').onclick = () => {
+    const gIdx = curLookG();
+    addToCart(gIdx, pick[gIdx]);
+    setDrawer(true);
+  };
   $('#lkPrev').onclick = () => { touch(); step(-1); };
   $('#lkNext').onclick = () => { touch(); step(1); };
   $('#lkPlay').onclick = () => {
@@ -1453,6 +1796,25 @@
     if (autoElapsed >= autoDelay) { autoElapsed = 0; step(1); }
     return true;
   });
+
+  // Subtle cursor-momentum parallax sway on the active transparent character model
+  if (matchMedia('(hover:hover)').matches) {
+    stage.addEventListener('pointermove', e => {
+      if (RM || sd) return;
+      const activeM = M[curPos()];
+      if (!activeM) return;
+      const r = stage.getBoundingClientRect();
+      const nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+      const cut = activeM.querySelector('.look-cutout');
+      if (cut) cut.style.transform = `rotate(${nx * 2.2}deg) translateX(${nx * 8}px)`;
+    });
+    stage.addEventListener('pointerleave', () => {
+      M.forEach(m => {
+        const cut = m.querySelector('.look-cutout');
+        if (cut) cut.style.transform = '';
+      });
+    });
+  }
 
   new IntersectionObserver(e => { seenLooks = e[0].isIntersecting; if (seenLooks) wake(); }, {threshold: 0.35}).observe(looksS);
   $('#panel').addEventListener('pointerenter', e => (overPanel = e.pointerType === 'mouse'));
@@ -1481,7 +1843,7 @@
     if (!s.on) return;
     skipL = true; setTimeout(() => (skipL = false), 30); touch();
     const f = P, dlt = P - s.p, n = Math.abs(dlt) > 0.16 ? Math.sign(dlt) : 0, t = s.p + n;
-    if (n) fillRack(mod(t), n);
+    if (n) fillRack(LOOKS[mod(t)], n);
     mv = tw(0.55, k => { P = lerp(f, t, eOut(k)); drawLooks(); }, {
       e: () => { P = mod(t); mv = null; drawLooks(); updateLookMeta(); checkDeferredResize(); settle(); },
     });
@@ -1516,113 +1878,112 @@
     else { rxT = clamp(rxT - d * 260 * U, rmin, 0); wake(); }
   });
 
-  /* ---------- Section 3: Product Mockups 3D Studio Showcase ---------- */
-  let mkIndex = 0;
-  let mkBuilt = false;
-  let mkMode = 'float';
-  const mkStage = $('#mkStage');
-  const mkActor = $('#mkActor');
+  /* ---------- Section 3: Horizontal Offers Side-Scroller (Sway + Cursor Momentum) ---------- */
+  const ofScroller = $('#ofScroller');
+  const ofTrack = $('#ofTrack');
+  const ofProgress = $('#ofProgress');
+  const offerActors = [];
 
-  function buildMockupSection() {
-    if (mkBuilt) return;
-    mkBuilt = true;
-    const grid = $('#mkGrid');
-    grid.textContent = '';
+  function buildOffersSection() {
+    ofTrack.textContent = '';
+    offerActors.length = 0;
+    $('#ofCount').textContent = `${String(OFFERS.length).padStart(2, '0')} OFFERS`;
 
-    G.forEach((g, i) => {
-      const card = D.createElement('button');
-      card.type = 'button';
-      card.className = 'mk-card' + (i === mkIndex ? ' on' : '');
-      const vis = D.createElement('div');
-      vis.className = 'mk-card-vis';
-      const cv = sprite(g.f, 220);
-      cv.style.animationDelay = `${-(i * 0.45)}s`;
-      vis.append(cv);
-      const foot = D.createElement('div');
-      foot.className = 'mk-card-foot';
-      foot.innerHTML = `<strong>${g.n}</strong><span>€${g.p}</span>`;
-      card.append(vis, foot);
-      card.onclick = () => selectMockup(i);
-      grid.append(card);
+    OFFERS.forEach((off, idx) => {
+      const card = D.createElement('article');
+      card.className = `of-card ${off.theme}`;
+      const imgsHtml = off.imgs.map(src => `<img src="${src}" alt="${off.title}" loading="lazy">`).join('');
+      card.innerHTML = `
+        <div class="of-card-top cap">
+          <span class="of-tag">${off.tag}</span>
+          <span class="of-badge">${off.badge}</span>
+        </div>
+        <div class="of-stage">
+          <div class="of-garment${off.duo ? ' duo' : ''}">${imgsHtml}</div>
+        </div>
+        <div class="of-card-foot">
+          <h3>${off.title}</h3>
+          <p class="of-sub">${off.sub}</p>
+          <div class="of-price-row">
+            <div class="of-prices">
+              <span class="of-price-now">${fmtINR(off.price)}</span>
+              <span class="of-price-mrp">${fmtINR(off.mrp)}</span>
+            </div>
+            <button type="button" class="of-buy" data-offer="${off.id}">BUY NOW</button>
+          </div>
+          <p class="of-micro">${off.micro}</p>
+        </div>
+      `;
+
+      const actor = {
+        el: card.querySelector('.of-garment'),
+        base: off.tilt,
+        a: off.tilt,
+        v: 0,
+        phase: idx * 0.95,
+      };
+      offerActors.push(actor);
+
+      // Cursor momentum kick on mouse move across each offer poster
+      card.addEventListener('pointermove', e => {
+        if (RM || e.pointerType !== 'mouse') return;
+        actor.v += clamp(e.movementX * 3.8, -110, 110);
+        wake();
+      });
+
+      card.querySelector('.of-buy').onclick = () => {
+        addOfferToCart(off.id);
+        setDrawer(true);
+      };
+
+      ofTrack.append(card);
     });
 
-    selectMockup(0);
-    setMockupMode('float');
+    updateOffersProgress();
   }
 
-  function selectMockup(i) {
-    mkIndex = i;
-    const g = G[i];
-    const sheen = mkActor.querySelector('.mk-sheen');
-    mkActor.innerHTML = '';
-    mkActor.append(sprite(g.f, 340));
-    if (sheen) mkActor.append(sheen);
-    else {
-      const s = D.createElement('div');
-      s.className = 'mk-sheen';
-      mkActor.append(s);
+  function updateOffersProgress() {
+    if (!ofScroller || !ofProgress) return;
+    const max = Math.max(1, ofScroller.scrollWidth - ofScroller.clientWidth);
+    const frac = clamp((ofScroller.scrollLeft + ofScroller.clientWidth) / ofScroller.scrollWidth, 0.16, 1);
+    ofProgress.style.transform = `scaleX(${ofScroller.scrollWidth <= ofScroller.clientWidth ? 1 : clamp(0.18 + (ofScroller.scrollLeft / max) * 0.82, 0.18, 1)})`;
+  }
+
+  // Smooth continuous sway + cursor-momentum ODE for all floating offer garments
+  PH.add(dt => {
+    if (RM || !offerActors.length) return false;
+    for (const ac of offerActors) {
+      const target = ac.base + Math.sin(swayClock * 1.45 + ac.phase) * 3.6;
+      const lift = Math.cos(swayClock * 1.45 + ac.phase) * 5;
+      swing(ac, 0, dt, target);
+      ac.el.style.transform = `translateY(${lift.toFixed(2)}px) rotate(${ac.a.toFixed(2)}deg)`;
     }
-
-    $('#mkCat').textContent = `${g.cat.toUpperCase()} · ${String(i + 1).padStart(2, '0')} / ${G.length}`;
-    $('#mkName').textContent = g.n;
-    $('#mkDesc').innerHTML = g.t;
-    $('#mkPrice').textContent = '€' + g.p;
-    $('#mkComp').textContent = g.k;
-    $('#mkPinBtn').href = g.pin;
-    $$('#mkGrid .mk-card').forEach((c, j) => c.classList.toggle('on', j === i));
-  }
-
-  function setMockupMode(mode) {
-    mkMode = mode;
-    mkStage.classList.remove('mode-float', 'mode-sway', 'mode-pulse', 'mode-pause');
-    mkStage.classList.add(`mode-${mode}`);
-    mkActor.style.transform = '';
-    $$('.mk-mode-bar button').forEach(b => {
-      const on = b.dataset.mode === mode;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-selected', String(on));
-    });
-  }
-
-  $$('.mk-mode-bar button').forEach(b => {
-    b.onclick = () => setMockupMode(b.dataset.mode);
+    return true;
   });
 
-  // Interactive 3D drag-to-tilt on the Product Mockups stage
-  let mkDrag = null;
-  mkStage.addEventListener('pointerdown', e => {
-    mkDrag = {x: e.clientX, y: e.clientY};
-    mkStage.classList.remove('mode-float', 'mode-sway', 'mode-pulse');
-    mkStage.setPointerCapture?.(e.pointerId);
-  });
-  mkStage.addEventListener('pointermove', e => {
-    if (!mkDrag) return;
-    const dx = clamp((e.clientX - mkDrag.x) / 5, -28, 28);
-    const dy = clamp((e.clientY - mkDrag.y) / 6, -18, 18);
-    mkActor.style.transform = `rotateY(${dx}deg) rotateX(${-dy}deg) scale(1.03)`;
-  });
-  const endMkDrag = () => {
-    if (!mkDrag) return;
-    mkDrag = null;
-    mkActor.style.transform = '';
-    setMockupMode(mkMode);
-  };
-  mkStage.addEventListener('pointerup', endMkDrag);
-  mkStage.addEventListener('pointercancel', endMkDrag);
+  // Side-scroller controls & drag-to-scroll
+  $('#ofPrev').onclick = () => ofScroller.scrollBy({left: -400, behavior: RM ? 'auto' : 'smooth'});
+  $('#ofNext').onclick = () => ofScroller.scrollBy({left: 400, behavior: RM ? 'auto' : 'smooth'});
+  ofScroller.addEventListener('scroll', updateOffersProgress, {passive: true});
 
-  $('#mkAddBtn').onclick = () => {
-    addToCart(mkIndex, pick[mkIndex]);
-    nEl.animate([{transform: 'scale(1.38)'}, {transform: 'none'}], {duration: 360, easing: 'ease-out'});
-    const btn = $('#mkAddBtn');
-    btn.classList.add('on');
-    btn.textContent = 'ADDED TO TOTE';
-    setTimeout(() => { btn.classList.remove('on'); btn.textContent = 'ADD TO TOTE'; }, 1000);
-  };
-  $('#mkLookBtn').onclick = () => jumpToLook(mkIndex);
-  $('#mkRailBtn').onclick = () => {
-    $('#rail').scrollIntoView({behavior: RM ? 'auto' : 'smooth'});
-    setTimeout(() => { if (open === null) takeDown(mkIndex); }, 420);
-  };
+  let ofDrag = null;
+  ofScroller.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('button')) return;
+    ofDrag = {x: e.clientX, sl: ofScroller.scrollLeft, moved: false};
+  });
+  addEventListener('pointermove', e => {
+    if (!ofDrag) return;
+    const dx = e.clientX - ofDrag.x;
+    if (Math.abs(dx) > 5) {
+      ofDrag.moved = true;
+      ofScroller.scrollLeft = ofDrag.sl - dx;
+      // Scrolling imparts sway kick to floating garments!
+      for (const ac of offerActors) ac.v += clamp(dx * 0.08, -14, 14);
+    }
+  });
+  const endOfDrag = () => { ofDrag = null; };
+  addEventListener('pointerup', endOfDrag);
+  addEventListener('pointercancel', endOfDrag);
 
   /* ---------- Global Slow-Mo, Scroll Progress & Menu ---------- */
   $('#speedBtn').onclick = () => {
@@ -1661,7 +2022,7 @@
       }
     });
   }, {threshold: 0.35});
-  ['rail', 'looks', 'mockups'].forEach(id => { const el = D.getElementById(id); if (el) navSpy.observe(el); });
+  ['rail', 'looks', 'offers'].forEach(id => { const el = D.getElementById(id); if (el) navSpy.observe(el); });
 
   const revObs = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
@@ -1690,8 +2051,8 @@
     const read = t => {
       if (!t || !t.closest) return setC('');
       if ($('#drawer').classList.contains('on')) return setC('');
-      if (t.closest('nav,#piece,#back,#cols,#all,#filterBar,#gustBtn,#lookControls,#siteFooter,#drawer,.mk-mode-bar,.mk-info,.mk-grid')) return setC('');
-      if (t.closest('#mkStage')) return setC('TILT', 1);
+      if (t.closest('nav,#piece,#back,#cols,#all,#lkBuyNow,#filterBar,#gustBtn,#lookControls,#siteFooter,#drawer,.of-buy,.of-head,.of-bar-row')) return setC('');
+      if (t.closest('.of-card')) return setC('SWAY', 1);
       if (t.closest('#heroBox .slot')) return setC('ZOOM');
       if (t.closest('#rackBig .slot') && open === null) return setC('VIEW', 1);
       const m = t.closest('.model');
@@ -1706,7 +2067,7 @@
       if (!lab) { cx = e.clientX; cy = e.clientY; }
       mx = e.clientX; my = e.clientY; read(e.target);
       const s = e.target.closest && e.target.closest('#rackBig .slot');
-      if (s && open === null && !drag) s.v += clamp(-dx, -26, 26) * 1.5;
+      if (s && open === null && !drag) s.v += clamp(-dx, -28, 28) * 1.9;
       wake();
     });
     addEventListener('scroll', () => read(D.elementFromPoint(mx, my)), {passive: true});
@@ -1722,6 +2083,7 @@
       lw = innerWidth; lh = innerHeight;
       if (busy || addR.busy || addL.busy || mv) { pendingResize = true; return; }
       layout();
+      updateOffersProgress();
     }, 160);
   });
 
@@ -1734,7 +2096,7 @@
       e.y = y0;
       const f = q => { e.y = lerp(y0, y1, eDrop(q)); };
       f(0);
-      tw(0.9, f, {d: 0.1 + Math.min(k, 8) * 0.075, e: () => { e.v = 18; wake(); }});
+      tw(0.9, f, {d: 0.1 + Math.min(k, 10) * 0.06, e: () => { e.v = 20; wake(); }});
     });
     drawRail();
     homes.forEach(h => (h.style.opacity = 0));
@@ -1743,11 +2105,13 @@
 
   const go = (() => { let done = false; return () => { if (!done) { done = true; enter(); } }; })();
 
+  buildOffersSection();
   syncCartUI();
   layout();
   lw = innerWidth;
   lh = innerHeight;
   Promise.all([firstCut, D.fonts.load('700 40px Archivo').catch(() => {})]).then(go);
   setTimeout(go, 4500);
-  D.fonts.ready.then(() => open === null && !mv && fillRack(cur(), 0));
+  D.fonts.ready.then(() => open === null && !mv && fillRack(curLookG(), 0));
+  wake();
 })();
