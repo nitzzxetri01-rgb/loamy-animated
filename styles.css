@@ -683,6 +683,7 @@ section {
   position: absolute;
   left: 0;
   top: 0;
+  overflow: hidden;
   touch-action: pan-y;
   perspective: 1100px;
 }
@@ -880,7 +881,7 @@ body.slow .model.active .look-sheen {
   flex-direction: column;
 }
 
-#panel .line {
+#panel > .line {
   height: 1px;
   background: var(--rule-strong);
   margin: calc(14 * var(--u)) 0 calc(16 * var(--u));
