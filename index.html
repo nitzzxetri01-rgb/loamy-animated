@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VASANA — Surf Clothing</title>
-<meta name="description" content="VASANA Surf Clothing — interactive hanging rail with real-time pendulum physics, progressive sprite-sheet rendering, and choreographed tote-drop animations.">
+<meta name="description" content="VASANA Surf Clothing — interactive hanging rail, Asian character lookbook mockups, and 3D floating product mockup animations.">
 <link rel="icon" type="image/png" href="assets/vasana-favicon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -15,9 +15,9 @@
   <a class="logo" href="#rail" aria-label="VASANA Surf Clothing"><img src="assets/vasana-logo.png" alt="VASANA Surf Clothing" width="960" height="219"></a>
 
   <div class="nav-links cap" aria-label="Sections">
-    <a href="#rail" data-nav="rail" class="active">The Shed</a>
+    <a href="#rail" data-nav="rail" class="active">The Rail</a>
     <a href="#looks" data-nav="looks">The Looks</a>
-    <a href="#lab" data-nav="lab">Motion Lab</a>
+    <a href="#mockups" data-nav="mockups">Mockups</a>
   </div>
 
   <div class="nr">
@@ -35,24 +35,23 @@
   </div>
 
   <div id="menu" role="menu">
-    <a href="#rail" role="menuitem">The Shed</a>
+    <a href="#rail" role="menuitem">The Rail</a>
     <a href="#looks" role="menuitem">The Looks</a>
-    <a href="#lab" role="menuitem">Motion Lab</a>
+    <a href="#mockups" role="menuitem">Mockups</a>
   </div>
 
   <div id="scrollProgress" aria-hidden="true"></div>
 </nav>
 
 <main>
-  <!-- SECTION 1: INTERACTIVE HANGING RAIL -->
-  <section id="rail" aria-label="The Shed">
+  <!-- SECTION 1: INTERACTIVE HANGING RAIL ("HANG IT") -->
+  <section id="rail" aria-label="The Rail">
     <div id="filterBar" class="cap home" role="tablist" aria-label="Filter garments">
-      <button type="button" role="tab" data-cat="All" aria-selected="true" class="on">All <span>13</span></button>
-      <button type="button" role="tab" data-cat="Coats" aria-selected="false">Coats</button>
-      <button type="button" role="tab" data-cat="Shirts" aria-selected="false">Shirts</button>
-      <button type="button" role="tab" data-cat="Trousers" aria-selected="false">Trousers</button>
-      <button type="button" role="tab" data-cat="Knitwear" aria-selected="false">Knitwear</button>
-      <button type="button" role="tab" data-cat="Utility" aria-selected="false">Utility</button>
+      <button type="button" role="tab" data-cat="All" aria-selected="true" class="on">All <span>10</span></button>
+      <button type="button" role="tab" data-cat="Tops" aria-selected="false">Tops</button>
+      <button type="button" role="tab" data-cat="Hoodies" aria-selected="false">Hoodies</button>
+      <button type="button" role="tab" data-cat="Jackets" aria-selected="false">Jackets</button>
+      <button type="button" role="tab" data-cat="Sets" aria-selected="false">Sets</button>
     </div>
 
     <div id="bar" aria-hidden="true">
@@ -61,10 +60,10 @@
     </div>
     <div id="rackBig"></div>
 
-    <h1 class="home">The Shed</h1>
-    <p class="season cap home">Planting out, 2027<span><br>Nine Orchard Row, Thornby</span></p>
+    <h1 class="home">The Rail</h1>
+    <p class="season cap home">Drop 01, 2027<span><br>VASANA Studio Edition</span></p>
     <div class="rail-right-meta home">
-      <p class="note cap">Pick a piece to lift it clear.<br>Turn it to see the seams.<br>Pull the rail to see what else.</p>
+      <p class="note cap">Pick a piece to lift it clear.<br>Inspect panels &amp; piping up close.<br>Pull the rail to browse all ten.</p>
       <button id="gustBtn" class="mini-action cap" type="button" title="Send a breeze along the hanging rail">
         <span aria-hidden="true">≈</span> Send Breeze
       </button>
@@ -80,7 +79,7 @@
         <p class="cap" id="pCat"></p>
         <div class="piece-nav" aria-label="Switch garment">
           <button id="pPrev" type="button" aria-label="Previous piece">&larr;</button>
-          <span class="cap" id="pIdx">01 / 13</span>
+          <span class="cap" id="pIdx">01 / 10</span>
           <button id="pNext" type="button" aria-label="Next piece">&rarr;</button>
         </div>
       </div>
@@ -93,16 +92,20 @@
       <div class="sizes" id="pSizes"></div>
       <div class="acts">
         <button class="btn" id="pAdd" type="button">ADD TO TOTE</button>
-        <button class="btn line" id="pTurn" type="button">SEE THE BACK</button>
+        <button class="btn line" id="pTurn" type="button">DETAIL ZOOM</button>
       </div>
-      <p class="cap" id="pHint">Drag sideways or press F to flip. &larr;/&rarr; to step.<br>A adds to tote. Esc hangs it back.</p>
+      <div class="piece-sublinks cap">
+        <button type="button" id="pSeeLook">See on character &rarr;</button>
+        <a id="pPinLink" href="#" target="_blank" rel="noopener noreferrer">Source video pin &nearr;</a>
+      </div>
+      <p class="cap" id="pHint">Press F for detail zoom. &larr;/&rarr; to step.<br>A adds to tote. Esc hangs it back.</p>
     </div>
 
     <div id="heroBox"></div>
     <div class="fly" id="flyRail"></div>
   </section>
 
-  <!-- SECTION 2: DUAL-VIEW LOOKS CAROUSEL -->
+  <!-- SECTION 2: CHARACTER MOCKUP ANIMATIONS ("THE LOOKS") -->
   <section id="looks" aria-label="The Looks">
     <div id="stage"></div>
 
@@ -110,7 +113,7 @@
       <button id="lkPrev" class="lk-arrow" type="button" aria-label="Previous look">&larr;</button>
       <div class="lk-center">
         <div class="lk-meta cap">
-          <span id="lkCount">01 / 06</span>
+          <span id="lkCount">01 / 10</span>
           <button id="lkPlay" type="button" aria-pressed="true" aria-label="Pause autoplay">PAUSE</button>
         </div>
         <div class="lk-progress-track" aria-hidden="true"><i id="lkProgress"></i></div>
@@ -124,108 +127,59 @@
       <div class="line"></div>
       <div id="cols"></div>
       <div id="rack"><div id="rackbar"></div></div>
-      <button class="btn" id="all" type="button"><span>ADD THE WHOLE KIT</span><span id="sum"></span></button>
+      <div class="panel-actions">
+        <button class="btn" id="all" type="button"><span>ADD TO TOTE</span><span id="sum"></span></button>
+        <a class="btn line lk-pin" id="lkPin" href="#" target="_blank" rel="noopener noreferrer">SOURCE PIN &nearr;</a>
+      </div>
     </div>
 
     <div class="fly" id="flyLooks"></div>
   </section>
 
-  <!-- SECTION 3: INTERACTIVE MOTION LAB -->
-  <section id="lab" aria-label="Motion Lab">
-    <div class="lab-inner">
-      <header class="lab-head reveal">
-        <p class="cap lab-eyebrow">Kinetic Study &middot; 03 Mechanics</p>
-        <div class="lab-head-row">
-          <h2>Motion Lab</h2>
-          <p class="copy lab-lead">Every piece on the rail runs on a single damped harmonic oscillator, six hand-tuned cubic-bezier curves, and an even-odd canvas mask that slips garments cleanly inside the tote. Probe each mechanism live below.</p>
+  <!-- SECTION 3: 3D PRODUCT MOCKUP ANIMATION SHOWCASE -->
+  <section id="mockups" aria-label="Product Mockups">
+    <div class="mk-inner">
+      <header class="mk-head reveal">
+        <p class="cap mk-eyebrow">Studio Showcase &middot; 10 Animated Mockups</p>
+        <div class="mk-head-row">
+          <h2>Product Mockups</h2>
+          <p class="copy mk-lead">Explore all ten pieces in our turntable animation stage. Switch between zero-gravity float, damped sway, and pulse modes—or drag straight across the garment to tilt it in 3D perspective.</p>
         </div>
       </header>
 
-      <div class="lab-grid">
-        <!-- Module A: Pendulum Physics Playground -->
-        <article class="lab-mod reveal" id="modPendulum">
-          <div class="lab-mod-head">
-            <span class="cap lab-num">01 / Pendulum ODE</span>
-            <h3 class="lab-mod-title">Shed Breeze &amp; Damping</h3>
+      <div class="mk-showcase reveal">
+        <div class="mk-stage-wrap" id="mkStageWrap">
+          <div class="mk-mode-bar cap" role="tablist" aria-label="Mockup animation mode">
+            <button type="button" role="tab" data-mode="float" aria-selected="true" class="on">Float</button>
+            <button type="button" role="tab" data-mode="sway" aria-selected="false">Sway</button>
+            <button type="button" role="tab" data-mode="pulse" aria-selected="false">Pulse</button>
+            <button type="button" role="tab" data-mode="pause" aria-selected="false">Still</button>
           </div>
-          <div class="pend-stage">
-            <div class="pend-bar" aria-hidden="true"></div>
-            <div id="labHanger"></div>
-            <button id="labGust" class="mini-action cap" type="button">Flick Coat</button>
-            <div class="pend-readout cap">
-              <span><em style="text-transform:none;font-style:italic">θ</em> <b id="readTheta">0.0°</b></span>
-              <span><em style="text-transform:none;font-style:italic">ω</em> <b id="readOmega" style="text-transform:none">0.0°/s</b></span>
+          <div class="mk-stage" id="mkStage">
+            <div class="mk-turntable" aria-hidden="true"></div>
+            <div class="mk-actor" id="mkActor">
+              <div class="mk-sheen" aria-hidden="true"></div>
             </div>
+            <p class="cap mk-drag-hint">Drag to tilt 3D</p>
           </div>
-          <canvas id="phaseCanvas" width="520" height="128" aria-label="Real-time pendulum angle and velocity graph"></canvas>
-          <div class="lab-sliders">
-            <label class="cap slider-row">
-              <span>Stiffness <em>k</em></span>
-              <input id="slStiff" type="range" min="25" max="130" step="1" value="68">
-              <b id="valStiff">68</b>
-            </label>
-            <label class="cap slider-row">
-              <span>Damping <em>c</em></span>
-              <input id="slDamp" type="range" min="2" max="16" step="0.2" value="7.2">
-              <b id="valDamp">7.2</b>
-            </label>
-          </div>
-          <p class="copy lab-caption">Adjusting <code>k</code> or <code>c</code> tunes both this swatch and the live 12-piece rail upstairs. Formula: <code>ω′ = −k·θ − c·ω + push</code>.</p>
-        </article>
+        </div>
 
-        <!-- Module B: Cubic-Bezier Easing Bench -->
-        <article class="lab-mod reveal" id="modEasing">
-          <div class="lab-mod-head">
-            <span class="cap lab-num">02 / Easing Curves</span>
-            <h3 class="lab-mod-title">Six Choreography Timings</h3>
+        <div class="mk-info">
+          <p class="cap mk-meta" id="mkCat">TOPS &middot; 01 / 10</p>
+          <h3 id="mkName">Pine Piping Crew</h3>
+          <p class="copy mk-desc" id="mkDesc"></p>
+          <p class="price" id="mkPrice">€145</p>
+          <p class="cap mk-comp" id="mkComp"></p>
+          <div class="mk-btns">
+            <button type="button" class="btn" id="mkAddBtn">ADD TO TOTE</button>
+            <button type="button" class="btn line" id="mkLookBtn">VIEW ON MODEL</button>
+            <button type="button" class="btn line" id="mkRailBtn">LIFT ON RAIL</button>
+            <a class="btn line" id="mkPinBtn" href="#" target="_blank" rel="noopener noreferrer">SOURCE PIN &nearr;</a>
           </div>
-          <div id="easeTabs" class="ease-tabs cap" role="tablist" aria-label="Choose easing curve"></div>
-          <div class="ease-visual">
-            <svg id="easeSvg" viewBox="0 0 260 220" role="img" aria-label="Cubic bezier curve diagram"></svg>
-            <div class="ease-info">
-              <p class="cap ease-code" id="easeCode"></p>
-              <p class="copy" id="easeDesc"></p>
-              <button id="easeReplay" class="btn line ease-btn" type="button">PLAY CURVE</button>
-            </div>
-          </div>
-          <div class="ease-track" aria-hidden="true">
-            <div class="ease-track-rail"></div>
-            <div id="easeRunner" class="ease-runner"></div>
-            <span class="cap ease-mark-l">0.0</span>
-            <span class="cap ease-mark-r">1.0</span>
-          </div>
-          <p class="copy lab-caption">Instead of CSS transitions, VASANA evaluates a 24-step bisection bezier solver inside one shared <code>requestAnimationFrame</code> ticker so slow-motion (<code>0.35×</code>) scales every tween and spring in lockstep.</p>
-        </article>
-
-        <!-- Module C: 2.5D Tote-Drop Layer Exploder -->
-        <article class="lab-mod reveal" id="modTote">
-          <div class="lab-mod-head">
-            <span class="cap lab-num">03 / Masking Trick</span>
-            <h3 class="lab-mod-title">Inside the Tote Drop</h3>
-          </div>
-          <div class="tote-lab-stage" id="toteLabStage">
-            <div class="tote-rig" id="toteRig">
-              <div class="t-layer l-back" data-label="01 Back Canvas"></div>
-              <div class="t-layer l-bundle" data-label="02 Folded Bundle"></div>
-              <div class="t-layer l-flyer" data-label="03 Clipped Garment"></div>
-              <div class="t-layer l-front" data-label="04 Front (HOLE Mask)"></div>
-              <div class="t-layer l-word" data-label="05 Wordmark"><img src="assets/vasana-logo.png" alt="VASANA Surf Clothing"></div>
-            </div>
-          </div>
-          <div class="tote-lab-controls">
-            <label class="cap slider-row">
-              <span>Timeline</span>
-              <input id="slTote" type="range" min="0" max="100" step="1" value="58">
-              <b id="valTote">58%</b>
-            </label>
-            <div class="tote-lab-btns">
-              <button id="totePlayBtn" class="btn line" type="button">PLAY DROP</button>
-              <button id="toteExplodeBtn" class="btn" type="button" aria-pressed="true">COLLAPSE LAYERS</button>
-            </div>
-          </div>
-          <p class="copy lab-caption">The tote is drawn twice. An <code>evenodd</code> polygon cuts out the rear rim and inner handle gap on layer <code>04</code>, letting layer <code>03</code> slip visually <em>between</em> back and front before cross-fading into the crumpled bundle sprite.</p>
-        </article>
+        </div>
       </div>
+
+      <div class="mk-grid reveal" id="mkGrid" aria-label="All 10 product mockups"></div>
     </div>
   </section>
 </main>
@@ -233,14 +187,13 @@
 <footer id="siteFooter">
   <div class="foot-top">
     <div>
-      <p class="cap">VASANA Surf Clothing &middot; Kinetic Edition</p>
-      <p class="copy foot-note">Interactive apparel rail crafted with local RGBA WebP sprite sheets, embedded variable Archivo, and pure Vanilla JS physics.</p>
+      <p class="cap">VASANA Surf Clothing &middot; Drop 01</p>
+      <p class="copy foot-note">Interactive garment rail, character lookbook mockups, and 3D floating studio animations built with local RGBA WebP assets and pure Vanilla JS physics.</p>
     </div>
     <div class="foot-links cap">
-      <a href="#rail">The Shed</a>
+      <a href="#rail">The Rail</a>
       <a href="#looks">The Looks</a>
-      <a href="#lab">Motion Lab</a>
-      <button id="resetPhysics" type="button">Reset Physics</button>
+      <a href="#mockups">Mockups</a>
       <button id="toTop" type="button">Back to top &uarr;</button>
     </div>
   </div>
@@ -260,12 +213,12 @@
   <div id="drawerList"></div>
   <div id="drawerEmpty" class="drawer-empty" hidden>
     <p class="cap">Empty tote</p>
-    <p class="copy">Lift any garment from The Shed or add a complete outfit from The Looks to watch it pack in.</p>
+    <p class="copy">Lift any piece from The Rail or add a styled look to watch it pack in.</p>
     <a href="#rail" class="btn" id="drawerBrowse">BROWSE THE RAIL</a>
   </div>
   <div id="drawerFoot" class="drawer-foot">
     <div class="sum-row cap"><span>Items</span><b id="dItems">0</b></div>
-    <div class="sum-row cap" id="dSaveRow" hidden><span>Kit Saving (7%)</span><b id="dSave">-€0</b></div>
+    <div class="sum-row cap" id="dSaveRow" hidden><span>Set Saving (7%)</span><b id="dSave">−€0</b></div>
     <div class="sum-row total"><span>Total</span><b id="dTotal">€0</b></div>
     <button id="checkoutBtn" class="btn" type="button">PACK &amp; DISPATCH</button>
     <p id="checkoutMsg" class="cap checkout-msg" role="status" hidden></p>
