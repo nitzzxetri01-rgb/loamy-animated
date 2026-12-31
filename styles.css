@@ -102,12 +102,17 @@ nav {
 }
 
 .logo {
-  font-stretch: 62%;
-  font-weight: 800;
-  font-size: max(26px, calc(34 * var(--u)));
-  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  line-height: 1;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: max(30px, calc(46 * var(--u)));
+  width: auto;
+  display: block;
 }
 
 .nav-links {
@@ -907,12 +912,15 @@ section {
   left: 0;
   right: 0;
   top: 63%;
-  text-align: center;
-  font-stretch: 62%;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  opacity: 0.93;
+  display: flex;
+  justify-content: center;
+  opacity: 0.94;
+}
+
+.tote .word img {
+  width: 84%;
+  height: auto;
+  display: block;
 }
 
 .tote::before {
@@ -1378,17 +1386,14 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 136px;
+  padding-top: 140px;
 }
 
-.t-layer.l-word span {
-  font-stretch: 62%;
-  font-weight: 800;
-  font-size: 30px;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--ink);
-  opacity: 0.92;
+.t-layer.l-word img {
+  width: 96px;
+  height: auto;
+  display: block;
+  opacity: 0.94;
 }
 
 .t-layer.l-back::after {
@@ -1473,16 +1478,18 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .foot-word {
-  font-stretch: 62%;
-  font-weight: 800;
-  font-size: min(26vw, 310px);
-  line-height: 0.76;
-  letter-spacing: -0.04em;
-  text-align: center;
-  margin-top: 18px;
-  transform: translateY(10%);
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+  padding-bottom: 18px;
   user-select: none;
-  color: rgba(236, 232, 230, 0.14);
+}
+
+.foot-word img {
+  width: min(82%, 820px);
+  height: auto;
+  display: block;
+  opacity: 0.16;
 }
 
 /* ---------- Tote Bag Drawer ---------- */
@@ -1823,8 +1830,8 @@ input[type="range"]::-moz-range-thumb {
   gap: calc(14 * var(--u));
 }
 
-.compact .logo {
-  font-size: calc(30 * var(--u));
+.compact .logo img {
+  height: max(26px, calc(32 * var(--u)));
 }
 
 .compact #rail {

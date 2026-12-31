@@ -606,8 +606,10 @@
       const word = D.createElement('div');
       front.style.clipPath = HOLE;
       word.className = 'word';
-      word.textContent = 'LOAMY';
-      word.style.fontSize = back.w * 0.27 + 'px';
+      const logoImg = D.createElement('img');
+      logoImg.src = 'assets/vasana-logo.png';
+      logoImg.alt = '';
+      word.append(logoImg);
       e.append(back, bun, front, word);
       e.style.cssText = `left:${p.x - back.w / 2}px;top:${p.floor - h}px;width:${back.w}px;height:${h}px`;
       layer.append(e);
