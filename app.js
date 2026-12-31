@@ -325,7 +325,7 @@
   const RAIL = [1, 2, 3, 4, 5, 18, 20, 21]; // 8 garments displayed on The Rail
   const railPos = gIdx => RAIL.indexOf(gIdx);
   const slotByG = gIdx => slots[railPos(gIdx)];
-  const LOOKS = [1, 2, 3, 4, 5, 9, 10]; // 7 character looks kept in The Looks
+  const LOOKS = [1, 2, 3, 4, 5]; // 5 character looks kept in The Looks
 
   /* ---------- Editorial Offers Side-Scroller Data (INR Bundles & Markdowns) ---------- */
   const OFFERS = [
