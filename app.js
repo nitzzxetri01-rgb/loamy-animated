@@ -884,7 +884,7 @@
       front.style.clipPath = HOLE;
       word.className = 'word';
       const logoImg = D.createElement('img');
-      logoImg.src = 'assets/vasana-logo.png';
+      logoImg.src = 'assets/vasana-logo.png?v=3';
       logoImg.alt = '';
       word.append(logoImg);
       e.append(back, bun, front, word);
