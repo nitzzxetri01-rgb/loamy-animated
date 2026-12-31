@@ -325,7 +325,7 @@
   const RAIL = [1, 2, 3, 4, 5, 18, 20, 21]; // 8 garments displayed on The Rail
   const railPos = gIdx => RAIL.indexOf(gIdx);
   const slotByG = gIdx => slots[railPos(gIdx)];
-  const LOOKS = G.map((g, i) => (g.look ? i : -1)).filter(i => i >= 0); // 11 pure VASANA character looks
+  const LOOKS = [1, 2, 3, 4, 5, 9, 10]; // 7 character looks kept in The Looks
 
   /* ---------- Editorial Offers Side-Scroller Data (INR Bundles & Markdowns) ---------- */
   const OFFERS = [
@@ -1335,7 +1335,7 @@
     $('#pCopy').innerHTML = g.t;
     $('#pComp').textContent = g.k;
     $('#pTurn').textContent = 'DETAIL ZOOM';
-    $('#pSeeLook').hidden = !g.look;
+    $('#pSeeLook').hidden = LOOKS.indexOf(i) < 0;
     sizes($('#pSizes'), i);
   }
 
