@@ -322,6 +322,9 @@
     },
   ];
 
+  const RAIL = [1, 2, 3, 4, 5, 18, 20, 21]; // 8 garments displayed on The Rail
+  const railPos = gIdx => RAIL.indexOf(gIdx);
+  const slotByG = gIdx => slots[railPos(gIdx)];
   const LOOKS = G.map((g, i) => (g.look ? i : -1)).filter(i => i >= 0); // 11 pure VASANA character looks
 
   /* ---------- Editorial Offers Side-Scroller Data (INR Bundles & Markdowns) ---------- */
@@ -737,8 +740,8 @@
   const pick = G.map(() => 2); // default size M
 
   const cart = [
-    {type: 'garment', id: 0, size: 'M', qty: 1},
-    {type: 'garment', id: 23, size: 'L', qty: 1},
+    {type: 'garment', id: 1, size: 'M', qty: 1},
+    {type: 'garment', id: 3, size: 'L', qty: 1},
   ];
   const totalCount = () => cart.reduce((acc, it) => acc + it.qty, 0);
 
@@ -1123,7 +1126,7 @@
     bar.style.top = railY + 'px';
 
     box.textContent = '';
-    slots = G.map((g, i) => slot(i, g.h * S));
+    slots = RAIL.map(gIdx => slot(gIdx, G[gIdx].h * S));
     slots.forEach(e => box.append(e));
     positionRailSlots(false);
     $('#hint').style.top = C ? railY + 322 * U + 'px' : '';
@@ -1133,8 +1136,9 @@
       heroBox.textContent = '';
       hero = makeHero(i);
       hero.style.transform = `translate(${hero.x}px,${hero.y}px)`;
-      slots[i].style.visibility = 'hidden';
-      slots.forEach((e, j) => (e.style.opacity = dim(e, j)));
+      const os = slotByG(i);
+      if (os) os.style.visibility = 'hidden';
+      slots.forEach(e => (e.style.opacity = dim(e, e.i)));
       grow();
     }
 
@@ -1189,7 +1193,8 @@
     let x = vis.length <= 4 ? (W - (spanW + gap * (vis.length - 1))) / 2 : m;
     if (x < m) x = m;
 
-    slots.forEach((e, i) => {
+    slots.forEach(e => {
+      const i = e.i;
       const show = isVisibleInFilter(i);
       const targetY = railY - 4 * U;
       if (show) {
@@ -1303,8 +1308,8 @@
 
   function sendRailGust() {
     let idx = 0;
-    slots.forEach((e, i) => {
-      if (!isVisibleInFilter(i)) return;
+    slots.forEach(e => {
+      if (!isVisibleInFilter(e.i)) return;
       const delay = idx * 0.05;
       idx++;
       tw(0.01, () => {}, {d: delay, e: () => { e.v += 64 + Math.random() * 26; wake(); }});
@@ -1365,8 +1370,9 @@
 
   function fill(i) {
     const g = G[i];
+    const rp = railPos(i);
     $('#pCat').textContent = g.featured ? `${g.cat} · Featured` : g.cat;
-    $('#pIdx').textContent = `${String(i + 1).padStart(2, '0')} / ${G.length}`;
+    $('#pIdx').textContent = `${String((rp >= 0 ? rp : 0) + 1).padStart(2, '0')} / ${String(RAIL.length).padStart(2, '0')}`;
     $('#pName').textContent = g.n;
     $('#pMat').innerHTML = g.m;
     $('#pPrice').textContent = fmtINR(g.p);
@@ -1395,9 +1401,10 @@
 
   function takeDown(i) {
     if (busy || open !== null) return;
+    const s = slotByG(i);
+    if (!s) return;
     busy = true; vx = 0; rxT = rx; open = i;
     setC(''); fill(i);
-    const s = slots[i];
     hero = makeHero(i);
     hero.mov = 1;
     grow();
@@ -1411,7 +1418,7 @@
     tw(0.34, k => homes.forEach(h => Object.assign(h.style, st(1 - eIO(k)))), {d: 0.02});
     tw(0.38, k => {
       const e = eIO(k);
-      slots.forEach((q, j) => { if (isVisibleInFilter(j)) q.style.opacity = lerp(1, dim(q, j), e); });
+      slots.forEach(q => { if (isVisibleInFilter(q.i)) q.style.opacity = lerp(1, dim(q, q.i), e); });
       bar.style.opacity = lerp(1, 0.35, e);
     });
     tw(0.32, k => {
@@ -1428,9 +1435,14 @@
     if (busy || open === null || addR.busy) return;
     busy = true;
     const prevIdx = open;
-    const nextIdx = (open + dir + G.length) % G.length;
-    slots[prevIdx].style.visibility = isVisibleInFilter(prevIdx) ? '' : 'hidden';
-    slots[prevIdx].style.opacity = dim(slots[prevIdx], prevIdx);
+    const prevPos = Math.max(0, railPos(open));
+    const nextIdx = RAIL[(prevPos + dir + RAIL.length) % RAIL.length];
+    const prevS = slotByG(prevIdx);
+    const nextS = slotByG(nextIdx);
+    if (prevS) {
+      prevS.style.visibility = isVisibleInFilter(prevIdx) ? '' : 'hidden';
+      prevS.style.opacity = dim(prevS, prevIdx);
+    }
 
     const oldHero = hero;
     kill(oldHero.ztw);
@@ -1440,7 +1452,7 @@
     const shift = dir * 95 * U;
 
     open = nextIdx; fill(nextIdx); grow();
-    slots[nextIdx].style.visibility = 'hidden';
+    if (nextS) nextS.style.visibility = 'hidden';
 
     tw(0.36, k => {
       const e = eIO(k);
@@ -1459,29 +1471,34 @@
   function hangBack() {
     if (busy || open === null || addR.busy) return;
     busy = true;
-    const i = open, s = slots[i], hr = hero;
+    const i = open, s = slotByG(i), hr = hero;
     kill(hr.ztw);
     const z0 = hr.zs || 1, zy0 = hr.zy || 0;
     hr.zoomed = false; hr.zs = 1; hr.zy = 0; hr.mov = 1;
-    const k1 = s.h / hr.h;
+    const k1 = s ? s.h / hr.h : 0.4;
 
     tw(0.4, k => {
       const e = eIO(k);
       Object.assign(piece.style, st(1 - e));
       Object.assign(back.style, st(1 - e));
-      slots.forEach((q, j) => { if (isVisibleInFilter(j)) q.style.opacity = lerp(dim(q, j), 1, e); });
+      slots.forEach(q => { if (isVisibleInFilter(q.i)) q.style.opacity = lerp(dim(q, q.i), 1, e); });
       bar.style.opacity = lerp(0.35, 1, e);
     });
     tw(0.6, k => {
-      const e = eMove(k), x1 = s.x + s.w / 2 - hr.w / 2;
-      hr.style.transform = `translate(${lerp(hr.x, x1, e)}px,${lerp(hr.y + zy0, s.y, e)}px) rotate(${-5 * Math.sin(Math.PI * e) * Math.sign(x1 - hr.x || 1)}deg) scale(${lerp(z0, k1, e)})`;
+      const e = eMove(k);
+      const x1 = s ? s.x + s.w / 2 - hr.w / 2 : hr.x;
+      const y1 = s ? s.y : hr.y;
+      hr.style.transform = `translate(${lerp(hr.x, x1, e)}px,${lerp(hr.y + zy0, y1, e)}px) rotate(${-5 * Math.sin(Math.PI * e) * Math.sign(x1 - hr.x || 1)}deg) scale(${lerp(z0, k1, e)})`;
     }, {
       d: 0.3,
       e: () => {
-        s.style.visibility = isVisibleInFilter(i) ? '' : 'hidden';
+        if (s) {
+          s.style.visibility = isVisibleInFilter(i) ? '' : 'hidden';
+          s.v = 26;
+          s.focus({preventScroll: true}); if (!kb) s.blur();
+        }
         hr.remove(); hero = null; open = null; railS.style.minHeight = '';
-        s.v = 26; busy = false; wake();
-        s.focus({preventScroll: true}); if (!kb) s.blur();
+        busy = false; wake();
         checkDeferredResize();
       },
     });
