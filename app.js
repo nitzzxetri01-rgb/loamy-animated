@@ -386,49 +386,6 @@
       price: 1199,
       micro: 'INTRO PRICING · SHIPS PAN-INDIA',
     },
-    {
-      id: 'off-glacier',
-      tag: 'OFFER 05 · HOODIE SPECIAL',
-      badge: '22% OFF',
-      theme: 'theme-slate',
-      title: 'Glacier Wave Hoodie',
-      sub: '480gsm sky-blue wave fleece with sculptural cutout vents.',
-      imgs: ['assets/offers/off_glacier.webp'],
-      tilt: 6,
-      itemIds: [2],
-      mrp: 2949,
-      price: 2299,
-      micro: 'BESTSELLER HOODIE · DROP 01',
-    },
-    {
-      id: 'off-drip',
-      tag: 'OFFER 06 · FEATURED SET',
-      badge: '₹1,000 OFF',
-      theme: 'theme-mauve',
-      title: 'Liquid Drip Tracksuit',
-      sub: 'Full signature hoodie & jogger set featured on Look 01.',
-      imgs: ['assets/offers/off_drip.webp'],
-      tilt: -8,
-      itemIds: [0],
-      mrp: 5299,
-      price: 4299,
-      micro: 'FEATURED DROP · TWO-PIECE SET',
-    },
-    {
-      id: 'off-crew-hoodie',
-      tag: 'OFFER 07 · STUDIO COMBO',
-      badge: '28% OFF',
-      theme: 'theme-oxblood',
-      title: 'Pine Crew + Sigil Hoodie',
-      sub: 'Two heavyweight icons bundled at one sharp studio price.',
-      imgs: ['assets/offers/off_pine.webp', 'assets/offers/off_sigil.webp'],
-      duo: true,
-      tilt: 5,
-      itemIds: [1, 3],
-      mrp: 4898,
-      price: 3499,
-      micro: 'VASANA ARCHIVE COMBO · FREE TOTE PACK',
-    },
   ];
 
   const HANG_COAT = ['to', 1092, 128, 1973, 659];
@@ -1346,8 +1303,7 @@
       hero.style.transform = `translate(${hero.x}px,${hero.y + (hero.zy || 0)}px) rotate(${hero.a}deg) scale(${hero.zs || 1})`;
     }
     for (const e of rackS) {
-      const rackSway = RM ? 0 : Math.sin(swayClock * 1.25 + e.phase) * 1.45;
-      if (!e.mov && swing(e, 0, dt, rackSway)) { live = true; put(e); }
+      if (!e.mov && (Math.abs(e.a) > 0.02 || Math.abs(e.v) > 0.08)) { e.a = 0; e.v = 0; put(e); }
     }
     drawRail();
     return live || (drag && drag.on) || Math.abs(vx) > 4;
@@ -1747,7 +1703,7 @@
     e.y = top - 3 * U;
     e.mov = 1;
     e.onclick = () => { touch(); addL.add([{i: gIdx, src: e}], [button($('#all'), 'ADD TO TOTE')]); };
-    e.onpointerenter = ev => { e.head && e.head.classList.add('hot'); e.v += clamp(ev.movementX || 4, -14, 14) * 3; wake(); };
+    e.onpointerenter = () => { e.head && e.head.classList.add('hot'); };
     e.onpointerleave = () => e.head && e.head.classList.remove('hot');
     rack.append(e);
     rackS = [e];
@@ -1756,7 +1712,7 @@
     if (!dir || RM) {
       old.forEach(x => x.remove());
       text();
-      rackS.forEach(x => { x.mov = 0; put(x); });
+      rackS.forEach(x => { x.mov = 0; x.a = 0; x.v = 0; put(x); });
       cols.style.opacity = $('#lcap').style.opacity = 1;
       updateLookMeta();
       return;
@@ -1766,7 +1722,7 @@
     e.y = -e.h - 30 * U;
     put(e);
     const y0 = e.y;
-    tw(0.5, q => { e.y = lerp(y0, yFinal, eDrop(q)); put(e); }, {d: 0.22, e: () => { e.mov = 0; e.v = 20; wake(); }});
+    tw(0.5, q => { e.y = lerp(y0, yFinal, eDrop(q)); put(e); }, {d: 0.22, e: () => { e.mov = 0; e.a = 0; e.v = 0; }});
 
     old.forEach(x => {
       x.mov = 1;
@@ -1813,25 +1769,6 @@
     if (autoElapsed >= autoDelay) { autoElapsed = 0; step(1); }
     return true;
   });
-
-  // Subtle cursor-momentum parallax sway on the active transparent character model
-  if (matchMedia('(hover:hover)').matches) {
-    stage.addEventListener('pointermove', e => {
-      if (RM || sd) return;
-      const activeM = M[curPos()];
-      if (!activeM) return;
-      const r = stage.getBoundingClientRect();
-      const nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
-      const cut = activeM.querySelector('.look-cutout');
-      if (cut) cut.style.transform = `rotate(${nx * 2.2}deg) translateX(${nx * 8}px)`;
-    });
-    stage.addEventListener('pointerleave', () => {
-      M.forEach(m => {
-        const cut = m.querySelector('.look-cutout');
-        if (cut) cut.style.transform = '';
-      });
-    });
-  }
 
   new IntersectionObserver(e => { seenLooks = e[0].isIntersecting; if (seenLooks) wake(); }, {threshold: 0.35}).observe(looksS);
   $('#panel').addEventListener('pointerenter', e => (overPanel = e.pointerType === 'mouse'));
@@ -1895,11 +1832,13 @@
     else { rxT = clamp(rxT - d * 260 * U, rmin, 0); wake(); }
   });
 
-  /* ---------- Section 3: Horizontal Offers Side-Scroller (Sway + Cursor Momentum) ---------- */
+  /* ---------- Section 3: Horizontal Offers Side-Scroller (Sway + Auto-Slide < 2s) ---------- */
   const ofScroller = $('#ofScroller');
   const ofTrack = $('#ofTrack');
   const ofProgress = $('#ofProgress');
   const offerActors = [];
+  let ofAutoIdx = 0, ofAutoElapsed = 0, ofAutoDelay = 1600; // 1.6s (< 2s) auto-slide
+  let seenOffers = false, ofHover = false;
 
   function buildOffersSection() {
     ofTrack.textContent = '';
@@ -1908,7 +1847,7 @@
 
     OFFERS.forEach((off, idx) => {
       const card = D.createElement('article');
-      card.className = `of-card ${off.theme}`;
+      card.className = `of-card ${off.theme}` + (idx === 0 ? ' is-active' : '');
       const imgsHtml = off.imgs.map(src => `<img src="${src}" alt="${off.title}" loading="lazy">`).join('');
       card.innerHTML = `
         <div class="of-card-top cap">
@@ -1959,11 +1898,25 @@
     updateOffersProgress();
   }
 
+  function scrollToOffer(idx) {
+    const cards = [...ofTrack.children];
+    if (!cards.length) return;
+    ofAutoIdx = ((idx % cards.length) + cards.length) % cards.length;
+    cards.forEach((c, j) => c.classList.toggle('is-active', j === ofAutoIdx));
+    const maxScroll = Math.max(0, ofScroller.scrollWidth - ofScroller.clientWidth);
+    const target = cards.length <= 1 ? 0 : (maxScroll * ofAutoIdx) / (cards.length - 1);
+    ofScroller.scrollTo({left: target, behavior: RM ? 'auto' : 'smooth'});
+    for (const ac of offerActors) ac.v += 18;
+    updateOffersProgress();
+  }
+
   function updateOffersProgress() {
     if (!ofScroller || !ofProgress) return;
+    const n = OFFERS.length || 1;
+    const idxFrac = n <= 1 ? 1 : (ofAutoIdx + 1) / n;
     const max = Math.max(1, ofScroller.scrollWidth - ofScroller.clientWidth);
-    const frac = clamp((ofScroller.scrollLeft + ofScroller.clientWidth) / ofScroller.scrollWidth, 0.16, 1);
-    ofProgress.style.transform = `scaleX(${ofScroller.scrollWidth <= ofScroller.clientWidth ? 1 : clamp(0.18 + (ofScroller.scrollLeft / max) * 0.82, 0.18, 1)})`;
+    const scrollFrac = ofScroller.scrollWidth <= ofScroller.clientWidth ? idxFrac : clamp(0.18 + (ofScroller.scrollLeft / max) * 0.82, 0.18, 1);
+    ofProgress.style.transform = `scaleX(${Math.max(idxFrac * 0.9, scrollFrac).toFixed(3)})`;
   }
 
   // Smooth continuous sway + cursor-momentum ODE for all floating offer garments
@@ -1978,9 +1931,24 @@
     return true;
   });
 
+  // Automatic horizontal offer slide (< 2s timeframe: 1600ms)
+  PH.add(dt => {
+    if (!seenOffers || ofHover || ofDrag || D.hidden || RM || $('#drawer').classList.contains('on')) return false;
+    ofAutoElapsed += dt * 1000;
+    if (ofAutoElapsed >= ofAutoDelay) {
+      ofAutoElapsed = 0;
+      scrollToOffer(ofAutoIdx + 1);
+    }
+    return true;
+  });
+
+  new IntersectionObserver(e => { seenOffers = e[0].isIntersecting; if (seenOffers) { ofAutoElapsed = 0; wake(); } }, {threshold: 0.25}).observe($('#offers'));
+  ofScroller.addEventListener('pointerenter', () => { ofHover = true; });
+  ofScroller.addEventListener('pointerleave', () => { ofHover = false; ofAutoElapsed = 0; wake(); });
+
   // Side-scroller controls & drag-to-scroll
-  $('#ofPrev').onclick = () => ofScroller.scrollBy({left: -400, behavior: RM ? 'auto' : 'smooth'});
-  $('#ofNext').onclick = () => ofScroller.scrollBy({left: 400, behavior: RM ? 'auto' : 'smooth'});
+  $('#ofPrev').onclick = () => { ofAutoElapsed = 0; scrollToOffer(ofAutoIdx - 1); };
+  $('#ofNext').onclick = () => { ofAutoElapsed = 0; scrollToOffer(ofAutoIdx + 1); };
   ofScroller.addEventListener('scroll', updateOffersProgress, {passive: true});
 
   let ofDrag = null;

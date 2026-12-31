@@ -739,29 +739,7 @@ section {
   object-position: 50% 100%;
   display: block;
   pointer-events: none;
-  transform-origin: 50% 94%;
-  will-change: transform;
   filter: drop-shadow(0 16px 26px rgba(18, 22, 28, 0.14));
-}
-
-.model.active img {
-  animation: lookSway 5.8s ease-in-out infinite alternate;
-}
-
-body.slow .model.active img {
-  animation-duration: 16s;
-}
-
-@keyframes lookSway {
-  0% {
-    transform: rotate(-1.6deg) translateX(-4px) scale(1);
-  }
-  50% {
-    transform: rotate(0deg) translateX(0px) translateY(-4px) scale(1.018);
-  }
-  100% {
-    transform: rotate(1.6deg) translateX(4px) scale(1.008);
-  }
 }
 
 .model .look-tag {
@@ -1095,11 +1073,11 @@ body.slow .model.active img {
 .of-scroller {
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 18px var(--m) 28px;
+  padding: 18px var(--m) 24px;
   cursor: grab;
   scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ink) rgba(18, 22, 28, 0.12);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .of-scroller:active {
@@ -1107,21 +1085,12 @@ body.slow .model.active img {
 }
 
 .of-scroller::-webkit-scrollbar {
-  height: 6px;
-}
-
-.of-scroller::-webkit-scrollbar-track {
-  background: rgba(18, 22, 28, 0.08);
-  margin: 0 var(--m);
-}
-
-.of-scroller::-webkit-scrollbar-thumb {
-  background: var(--ink);
+  display: none;
 }
 
 .of-track {
   display: flex;
-  gap: clamp(18px, 2vw, 28px);
+  gap: clamp(20px, 2.2vw, 30px);
   width: max-content;
 }
 
@@ -1129,7 +1098,7 @@ body.slow .model.active img {
 .of-card {
   position: relative;
   flex: none;
-  width: clamp(310px, 26.5vw, 390px);
+  width: clamp(340px, 31vw, 450px);
   min-height: clamp(470px, 60svh, 560px);
   display: flex;
   flex-direction: column;
@@ -1141,12 +1110,17 @@ body.slow .model.active img {
   border: 1px solid rgba(18, 22, 28, 0.22);
   transform-style: preserve-3d;
   perspective: 900px;
-  transition: transform 0.28s cubic-bezier(0.2, 0.6, 0.2, 1), box-shadow 0.28s;
+  transition: transform 0.28s cubic-bezier(0.2, 0.6, 0.2, 1), box-shadow 0.28s, border-color 0.28s;
+}
+
+.of-card:hover,
+.of-card.is-active {
+  border-color: rgba(244, 241, 239, 0.55);
+  box-shadow: 0 22px 44px rgba(18, 22, 28, 0.24);
 }
 
 .of-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 22px 44px rgba(18, 22, 28, 0.24);
 }
 
 /* Dramatic studio poster gradients */
@@ -1195,6 +1169,8 @@ body.slow .model.active img {
   font-size: 10px;
   letter-spacing: 0.1em;
   padding: 4px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .theme-crimson .of-badge,
@@ -1208,16 +1184,17 @@ body.slow .model.active img {
   flex: 1;
   display: grid;
   place-items: center;
-  min-height: 250px;
-  margin: 6px -8px;
+  min-height: 240px;
+  margin: 8px -8px 10px;
+  overflow: hidden;
   pointer-events: none;
 }
 
 .of-garment {
   position: relative;
-  width: 92%;
-  max-width: 280px;
-  height: 250px;
+  width: 88%;
+  max-width: 260px;
+  height: 225px;
   display: grid;
   place-items: center;
   transform-origin: 50% 18%;
